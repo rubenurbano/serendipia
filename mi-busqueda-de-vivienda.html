@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi búsqueda de vivienda</title>
+<link rel="icon" id="fav" href="data:,">
+<style>
+/* ===== Base y colores ===== */
+:root{--ink:#1B2F45;--sea:#2F6F8F;--bg:#EEF2F5;--line:#D3DCE3;--sun:#F2B134;--mut:#56677A;--red:#B3261E;--amb:#8A5A00;--ok:#1E7B4F;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body.lock{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:0 14px}
+/* ===== Cabecera ===== */
+header.top{background:var(--ink);color:#fff;padding:14px 0}
+header.top .wrap{display:flex;gap:14px;align-items:center}
+header.top svg{flex:none;width:56px;height:56px}
+header.top h1{margin:0;font-size:1.35rem;line-height:1.15}
+header.top p{margin:2px 0 0;color:#C5D3E0;font-size:.92rem}
+/* ===== Resumen ===== */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.kpi{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:8px 6px;text-align:center;cursor:pointer;min-height:64px}
+.kpi b{display:block;font-size:1.5rem;line-height:1.1}
+.kpi span{font-size:.78rem;color:var(--mut);line-height:1.15;display:block}
+.kpi.on{border-color:var(--sea);background:#E4F0F6}
+.kpi.alert b{color:var(--red)}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(6,1fr)}}
+/* ===== Botones ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:#fff;border-radius:10px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.sun{background:var(--sun);border-color:var(--sun)}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn.danger.fill{background:var(--red);color:#fff}
+.btn.sm{min-height:40px;padding:6px 10px;font-size:.92rem}
+.btn[disabled]{opacity:.5;cursor:default}
+/* ===== Buscador y filtros ===== */
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.bar .btn{flex:1 1 auto}
+input[type=search],input[type=text],input[type=tel],input[type=email],input[type=date],select,textarea{width:100%;min-height:44px;padding:9px 11px;border:2px solid var(--line);border-radius:10px;background:#fff}
+textarea{resize:vertical}
+.filtros{background:#fff;border:2px solid var(--line);border-radius:var(--r);margin-bottom:10px}
+.filtros summary,.sec summary{cursor:pointer;padding:12px 14px;font-weight:700;min-height:44px}
+.grid{display:grid;gap:10px;padding:0 14px 14px}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}.grid .full{grid-column:1/-1}}
+label{display:block;font-size:.88rem;font-weight:600;margin-bottom:3px}
+.cnt{color:var(--mut);font-size:.9rem;margin:6px 2px 10px}
+/* ===== Tarjetas ===== */
+.card{background:#fff;border:2px solid var(--line);border-left:8px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+.card.sv{border-left-color:var(--red)}.card.sh{border-left-color:var(--sun)}
+.card h3{margin:0;font-size:1.08rem;line-height:1.25;overflow-wrap:anywhere}
+.card .top{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+.chip{flex:none;border-radius:99px;padding:3px 10px;font-size:.8rem;font-weight:700;white-space:nowrap}
+.loc,.tel{margin:4px 0 0;color:var(--mut)}
+.precio{margin:6px 0 0;font-size:1.3rem;font-weight:700}
+.precio small{font-weight:400;color:var(--mut);font-size:.85rem}
+.nx{margin:8px 0 0;padding:6px 10px;background:#EEF2F5;border-radius:8px;font-size:.92rem}
+.nx.v{background:#FBE3E1;color:#7D1A14}.nx.h{background:#FFF1CC;color:#6B4500}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts .btn{flex:1 1 auto}
+.vacio{text-align:center;background:#fff;border:2px dashed var(--line);border-radius:var(--r);padding:28px 16px}
+/* ===== Ventana de ficha / formulario ===== */
+.ov{position:fixed;inset:0;background:rgba(15,28,42,.6);z-index:10;display:flex;align-items:stretch;justify-content:center}
+.ov[hidden]{display:none}.ov.conf{z-index:20;align-items:center;padding:16px}
+.pane{background:var(--bg);width:100%;max-width:760px;display:flex;flex-direction:column}
+@media(min-width:760px){.ov{align-items:center;padding:20px}.pane{max-height:94vh;border-radius:16px;overflow:hidden}}
+.pane header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--ink);color:#fff}
+.pane header h2{margin:0;font-size:1.1rem;overflow-wrap:anywhere}
+.pane header .btn{background:transparent;color:#fff;border-color:#fff}
+.body{padding:14px;overflow:auto;flex:1}
+.pane.small{max-width:440px;border-radius:16px;padding:18px;max-height:90vh;overflow:auto}
+.pane.small .row{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.sec{background:#fff;border:2px solid var(--line);border-radius:var(--r);margin-bottom:10px}
+.sec section,section.ds{padding:0}
+section.ds{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:10px}
+section.ds h3{margin:0 0 6px;font-size:1rem}
+dl{margin:0}.dr{display:flex;gap:10px;padding:5px 0;border-top:1px solid #E6ECF0}.dr:first-child{border-top:0}
+dt{flex:0 0 38%;color:var(--mut);font-size:.9rem}dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.err{background:#FBE3E1;color:#7D1A14;padding:10px 12px;border-radius:10px;font-weight:600}
+.stars{font-size:1.4rem;color:#B7791F;letter-spacing:2px}
+.st{background:none;border:0;font-size:2rem;min-width:44px;min-height:44px;cursor:pointer;color:#B7791F;padding:0}
+.hist{list-style:none;margin:8px 0 0;padding:0}
+.hist li{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;padding:8px 0;border-top:1px solid #E6ECF0}
+.hist time{display:block;color:var(--mut);font-size:.82rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.mut{color:var(--mut);font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;z-index:30;max-width:92vw;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#toast.err{background:var(--red)}#toast[hidden]{display:none}
+footer{padding:18px 0 40px;color:var(--mut);font-size:.88rem}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<!-- Logotipo propio: lupa sobre una casa -->
+<svg id="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Logotipo: una lupa que enmarca una casa"><rect width="64" height="64" rx="15" fill="#F2B134"/><circle cx="28" cy="28" r="16" fill="#fff" stroke="#1B2F45" stroke-width="5"/><path d="M19.5 31 28 22.5 36.5 31V37h-17z" fill="#1B2F45"/><rect x="25.8" y="31.5" width="4.4" height="5.5" fill="#F2B134"/><path d="M40 40l12 12" stroke="#1B2F45" stroke-width="6" stroke-linecap="round"/></svg>
+<div><h1>Mi búsqueda de vivienda</h1><p>Habitaciones en alquiler · Registro y seguimiento</p></div>
+</div></header>
+
+<main class="wrap">
+<div class="kpis" id="kpis"></div>
+<div class="bar">
+<button class="btn sun" id="nuevo" type="button">Añadir habitación</button>
+<button class="btn" id="datos" type="button">Datos y copias de seguridad</button>
+</div>
+<label for="q">Buscar</label>
+<input type="search" id="q" placeholder="Título, teléfono, zona, contacto, estado…" autocomplete="off" style="margin-bottom:10px">
+<details class="filtros"><summary>Filtros y orden</summary><div class="grid">
+<div><label for="fEst">Estado</label><select id="fEst"></select></div>
+<div><label for="fLoc">Localidad</label><select id="fLoc"></select></div>
+<div><label for="fZona">Zona o barrio</label><select id="fZona"></select></div>
+<div><label for="fTel">Teléfono</label><select id="fTel"><option value="">Todas</option><option value="c">Con teléfono</option><option value="s">Sin teléfono</option></select></div>
+<div><label for="fMin">Precio mínimo</label><input type="text" id="fMin" inputmode="decimal"></div>
+<div><label for="fMax">Precio máximo</label><input type="text" id="fMax" inputmode="decimal"></div>
+<div><label for="fSeg">Seguimiento</label><select id="fSeg"><option value="">Todos</option><option value="p">Con seguimiento pendiente</option><option value="v">Seguimientos vencidos</option></select></div>
+<div><label for="fVis">Visitas</label><select id="fVis"><option value="">Todas</option><option value="s">Visitadas</option><option value="n">No visitadas</option></select></div>
+<div class="full"><label for="ord">Ordenar por</label><select id="ord"><option value="fd">Fecha de descubrimiento (recientes primero)</option><option value="pa">Precio: menor a mayor</option><option value="pd">Precio: mayor a menor</option><option value="loc">Localidad</option><option value="est">Estado</option><option value="seg">Próximo seguimiento</option></select></div>
+<div class="full"><button class="btn" id="limpiar" type="button">Limpiar filtros</button></div>
+</div></details>
+<p class="cnt" id="cnt" aria-live="polite"></p>
+<div id="lista"></div>
+<footer>Los datos se guardan solo en este navegador y en este dispositivo. No se envían a ningún servidor. Haz copias de seguridad en «Datos y copias de seguridad».</footer>
+</main>
+
+<div class="ov" id="sheet" hidden><div class="pane" role="dialog" aria-modal="true" aria-labelledby="sh-t"><header><h2 id="sh-t"></h2><button class="btn sm" id="sh-x" type="button">Cerrar</button></header><div class="body" id="sh-b"></div></div></div>
+<div class="ov conf" id="conf" hidden><div class="pane small" role="alertdialog" aria-modal="true" aria-labelledby="cf-m"><p id="cf-m" style="margin:0"></p><div class="row" id="cf-b"></div></div></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<datalist id="dl-tipo"><option value="Propietario"><option value="Inmobiliaria"><option value="Agencia"><option value="Intermediario"></datalist>
+
+<script>
+(()=>{'use strict';
+/* ===== Constantes ===== */
+const KEY='habitaciones_v1';
+const ESTADOS=['Nuevo','Pendiente de contactar','Contactado','Esperando respuesta','Visita pendiente','Visitado','En negociación','Aceptado','Descartado','No disponible','Otro'];
+const CERRADOS=['Aceptado','Descartado','No disponible'];
+const COL=['#E6EEF5|#1F4E6B','#FFF1CC|#7A5200','#E1F0F5|#14566B','#FBE9D0|#7A4300','#EADFF5|#52307A','#DCEFE6|#1E6B49','#D8EEF0|#0F5B63','#CFEBD8|#14582F','#E6E8EB|#4A5560','#F3DADA|#7A2222','#E6E8EB|#4A5560'];
+const TEXTOS=['titulo','zona','localidad','moneda','url','telefono','direccion','contacto','tipo','email','estado','fDesc','fContacto','accion','fProx','fVisita','condiciones','obs','nota'];
+const FECHAS=['fDesc','fContacto','fProx','fVisita'];
+
+/* ===== Utilidades ===== */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const p2=n=>String(n).padStart(2,'0');
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const fd=i=>i?i.slice(8,10)+'/'+i.slice(5,7)+'/'+i.slice(0,4):'';
+const fdt=i=>{const d=new Date(i);return isNaN(d)?'':d.toLocaleString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+const eur=(n,m)=>n===''||n==null?'':new Intl.NumberFormat('es-ES',{maximumFractionDigits:2}).format(n)+' '+(m||'€');
+const sn=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const isNum=n=>typeof n==='number'&&isFinite(n);
+const safeUrl=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return ''}};
+const telHref=t=>{const d=String(t).replace(/[^\d+]/g,'');return d?'tel:'+d:''};
+/* Número: '' → null, válido → número, inválido → NaN */
+const parseNum=v=>{if(v===''||v==null)return null;const n=Number(String(v).trim().replace(/\s/g,'').replace(',','.'));return isFinite(n)&&n>=0?n:NaN};
+const seg=r=>{if(!r.fProx||CERRADOS.includes(r.estado))return '';const h=hoy();return r.fProx<h?'v':r.fProx===h?'h':'f'};
+const visitada=r=>r.estado==='Visitado'||!!(r.fVisita&&r.fVisita<=hoy());
+const chip=e=>{const [b,f]=COL[ESTADOS.indexOf(e)].split('|');return '<span class="chip" style="background:'+b+';color:'+f+'">'+esc(e)+'</span>'};
+const estr=n=>'<span class="stars" role="img" aria-label="'+n+' de 5 estrellas">'+'★'.repeat(n)+'☆'.repeat(5-n)+'</span>';
+
+/* ===== Datos: validación, lectura y guardado ===== */
+let datos=[];
+function norm(r){
+  if(!r||typeof r!=='object')return null;
+  const o={id:String(r.id||uid())};
+  TEXTOS.forEach(k=>o[k]=r[k]==null?'':String(r[k]));
+  FECHAS.forEach(k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(o[k]))o[k]=''});
+  ['precio','precioNeg'].forEach(k=>{const n=parseNum(r[k]);o[k]=isNum(n)?n:''});
+  o.moneda=o.moneda||'€';
+  if(!ESTADOS.includes(o.estado))o.estado='Nuevo';
+  o.val=Math.min(5,Math.max(0,parseInt(r.val,10)||0));
+  o.historial=Array.isArray(r.historial)?r.historial.filter(h=>h&&h.t).map(h=>({id:String(h.id||uid()),f:String(h.f||''),t:String(h.t)})):[];
+  o.creado=String(r.creado||new Date().toISOString());
+  return o.titulo.trim()?o:null;
+}
+function guardar(){
+  try{localStorage.setItem(KEY,JSON.stringify(datos));return true}
+  catch(e){aviso('No se pudo guardar en este navegador. Descarga una copia de seguridad ahora.','err');return false}
+}
+function cargar(){
+  let raw=null;
+  try{raw=localStorage.getItem(KEY)}catch(e){aviso('Este navegador no permite guardar datos. Usa la copia de seguridad.','err')}
+  if(raw===null){ /* primera vez: registro de ejemplo */
+    datos=[norm({titulo:'Alquiler de habitación en Calle Constitució, 48',zona:'Centro Urbano',localidad:'La Villajoyosa / Vila Joiosa',precio:400,url:'https://www.idealista.com/inmueble/110429166/',telefono:'655091063',fDesc:hoy()})];
+    guardar();return;
+  }
+  try{const a=JSON.parse(raw);datos=(Array.isArray(a)?a:[]).map(norm).filter(Boolean)}
+  catch(e){try{localStorage.setItem(KEY+'_dañado',raw)}catch(x){}datos=[];aviso('Los datos guardados estaban dañados. Se conservó una copia aparte.','err')}
+}
+
+/* ===== Avisos, confirmaciones y ventanas ===== */
+let tt;
+function aviso(m,t){const e=$('#toast');e.textContent=m;e.className=t||'';e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,t?6000:3000)}
+let cancelConf=null;
+function ask(msg,btns){return new Promise(res=>{
+  $('#cf-m').innerHTML=msg;const b=$('#cf-b');b.innerHTML='';
+  const fin=v=>{$('#conf').hidden=true;cancelConf=null;res(v)};
+  btns.forEach(x=>{const e=document.createElement('button');e.type='button';e.className='btn '+(x.c||'');e.textContent=x.t;e.onclick=()=>fin(x.v);b.append(e)});
+  cancelConf=()=>fin(btns[0].v);$('#conf').hidden=false;b.firstChild.focus();
+})}
+const NO=t=>({t:t||'Cancelar',v:false});
+const sh=$('#sheet');let guard=null,prevFocus=null;
+function abrir(t,h,g){
+  if(sh.hidden)prevFocus=document.activeElement;
+  const b=$('#sh-b'),st=b.scrollTop;
+  $('#sh-t').textContent=t;b.innerHTML=h;guard=g||null;sh.hidden=false;document.body.classList.add('lock');b.scrollTop=st;
+  if(document.activeElement===document.body||!sh.contains(document.activeElement))$('#sh-x').focus();
+}
+async function cerrar(force){
+  if(sh.hidden)return;
+  if(!force&&guard&&!(await guard()))return;
+  sh.hidden=true;guard=null;document.body.classList.remove('lock');
+  if(prevFocus&&prevFocus.focus&&document.contains(prevFocus))prevFocus.focus();
+}
+async function copiar(txt,msg){
+  try{await navigator.clipboard.writeText(txt)}
+  catch(e){const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}
+  aviso(msg||'Copiado')
+}
+
+/* ===== Filtros, orden y pantalla principal ===== */
+const S={q:'',est:'',loc:'',zona:'',min:'',max:'',tel:'',seg:'',vis:'',ord:'fd'};
+const num=(v,d)=>v===''?d:v;
+const CMP={
+  fd:(a,b)=>(b.fDesc||'').localeCompare(a.fDesc||'')||b.creado.localeCompare(a.creado),
+  pa:(a,b)=>num(a.precio,1e12)-num(b.precio,1e12),
+  pd:(a,b)=>num(b.precio,-1)-num(a.precio,-1),
+  loc:(a,b)=>(a.localidad||'\uffff').localeCompare(b.localidad||'\uffff','es'),
+  est:(a,b)=>ESTADOS.indexOf(a.estado)-ESTADOS.indexOf(b.estado),
+  seg:(a,b)=>(a.fProx||'9999').localeCompare(b.fProx||'9999')
+};
+function filtrar(){
+  const q=sn(S.q.trim()),qd=S.q.replace(/\D/g,''),mn=parseNum(S.min),mx=parseNum(S.max);
+  return datos.filter(r=>{
+    if(q){const h=sn([r.titulo,r.direccion,r.zona,r.localidad,r.precio,r.telefono,r.contacto,r.estado,r.obs,r.accion].join(' | '));
+      if(!h.includes(q)&&!(qd.length>2&&r.telefono.replace(/\D/g,'').includes(qd)))return false}
+    if(S.est&&r.estado!==S.est)return false;
+    if(S.loc&&r.localidad!==S.loc)return false;
+    if(S.zona&&r.zona!==S.zona)return false;
+    if(isNum(mn)&&(r.precio===''||r.precio<mn))return false;
+    if(isNum(mx)&&(r.precio===''||r.precio>mx))return false;
+    if(S.tel==='c'&&!r.telefono)return false;
+    if(S.tel==='s'&&r.telefono)return false;
+    if(S.seg==='p'&&!seg(r))return false;
+    if(S.seg==='v'&&seg(r)!=='v')return false;
+    if(S.vis==='s'&&!visitada(r))return false;
+    if(S.vis==='n'&&visitada(r))return false;
+    return true;
+  }).sort(CMP[S.ord]);
+}
+function opciones(id,vals,todas){
+  const s=$(id),v=s.value;
+  s.innerHTML='<option value="">'+todas+'</option>'+vals.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+  s.value=vals.includes(v)?v:'';
+}
+const unicos=k=>[...new Set(datos.map(r=>r[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+function pintar(){
+  const c=f=>datos.filter(f).length;
+  const K=[['all','Guardadas',datos.length],['Pendiente de contactar','Pendientes de contactar',c(r=>r.estado==='Pendiente de contactar')],['Esperando respuesta','Esperando respuesta',c(r=>r.estado==='Esperando respuesta')],['Visita pendiente','Visitas pendientes',c(r=>r.estado==='Visita pendiente')],['En negociación','En negociación',c(r=>r.estado==='En negociación')],['venc','Seguimientos vencidos',c(r=>seg(r)==='v')]];
+  $('#kpis').innerHTML=K.map(([k,l,n])=>{
+    const on=k==='all'?(!S.est&&!S.seg):k==='venc'?S.seg==='v':S.est===k;
+    return '<button type="button" class="kpi'+(on?' on':'')+(k==='venc'&&n?' alert':'')+'" data-k="'+esc(k)+'" aria-pressed="'+on+'"><b>'+n+'</b><span>'+l+'</span></button>';
+  }).join('');
+  opciones('#fEst',ESTADOS,'Todos');opciones('#fLoc',unicos('localidad'),'Todas');opciones('#fZona',unicos('zona'),'Todas');
+  $('#fEst').value=S.est;$('#fLoc').value=S.loc;$('#fZona').value=S.zona;$('#fSeg').value=S.seg;
+  const L=filtrar();
+  $('#cnt').textContent=datos.length?'Mostrando '+L.length+' de '+datos.length:'';
+  if(!datos.length){$('#lista').innerHTML='<div class="vacio"><p><b>Aún no has guardado ninguna habitación.</b></p><p class="mut">Añade la primera con los datos básicos: tarda unos segundos.</p><button class="btn sun" type="button" data-a="nuevo">Añadir habitación</button></div>';return}
+  if(!L.length){$('#lista').innerHTML='<div class="vacio"><p><b>Ninguna habitación coincide con la búsqueda.</b></p><button class="btn" type="button" data-a="limpiar">Limpiar filtros</button></div>';return}
+  $('#lista').innerHTML=L.map(tarjeta).join('');
+}
+function tarjeta(r){
+  const s=seg(r),loc=[r.localidad,r.zona].filter(Boolean).map(esc).join(' · '),th=telHref(r.telefono),uh=safeUrl(r.url);
+  const insig=s==='v'?'<b>Vencido</b> · ':s==='h'?'<b>Hoy</b> · ':'';
+  const nx=(r.accion||r.fProx)?'<p class="nx '+s+'">'+insig+[esc(r.accion),r.fProx?fd(r.fProx):''].filter(Boolean).join(' · ')+'</p>':'';
+  return '<article class="card'+(s==='v'?' sv':s==='h'?' sh':'')+'"><div class="top"><h3>'+esc(r.titulo)+'</h3>'+chip(r.estado)+'</div>'
+  +(loc?'<p class="loc">'+loc+'</p>':'')
+  +(r.precio!==''?'<p class="precio">'+esc(eur(r.precio,r.moneda))+' <small>al mes</small></p>':'')
+  +(r.telefono?'<p class="tel">Tel. '+esc(r.telefono)+'</p>':'')+nx
+  +'<div class="acts">'+(th?'<a class="btn pri sm" href="'+esc(th)+'">Llamar</a>':'')
+  +(uh?'<a class="btn sm" href="'+esc(uh)+'" target="_blank" rel="noopener noreferrer">Ver anuncio</a>':'')
+  +'<button class="btn sm" type="button" data-a="det" data-id="'+esc(r.id)+'">Detalles</button>'
+  +'<button class="btn sm" type="button" data-a="edit" data-id="'+esc(r.id)+'">Editar</button>'
+  +'<button class="btn sm" type="button" data-a="copy" data-id="'+esc(r.id)+'">Copiar</button>'
+  +'<button class="btn sm danger" type="button" data-a="del" data-id="'+esc(r.id)+'">Eliminar</button></div></article>';
+}
+
+/* ===== Ficha de detalle ===== */
+function resumen(r){
+  const L=[['Título',r.titulo],['Localidad',r.localidad],['Zona',r.zona],['Dirección',r.direccion],['Precio mensual',eur(r.precio,r.moneda)],['Precio negociado',eur(r.precioNeg,r.moneda)],['Teléfono',r.telefono],['Contacto',r.contacto],['Tipo de contacto',r.tipo],['Correo',r.email],['Anuncio',r.url],['Estado',r.estado],['Encontrada el',fd(r.fDesc)],['Último contacto',fd(r.fContacto)],['Próxima acción',r.accion],['Próximo seguimiento',fd(r.fProx)],['Visita',fd(r.fVisita)],['Condiciones',r.condiciones],['Observaciones',r.obs],['Valoración',r.val?r.val+'/5'+(r.nota?' — '+r.nota:''):'']];
+  let t=L.filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n');
+  if(r.historial.length)t+='\n\nHistorial:\n'+r.historial.slice().reverse().map(h=>fdt(h.f)+' — '+h.t).join('\n');
+  return t;
+}
+function detalle(id){
+  const r=datos.find(x=>x.id===id);if(!r)return;
+  const row=(l,v,raw)=>v?'<div class="dr"><dt>'+l+'</dt><dd>'+(raw?v:esc(v))+'</dd></div>':'';
+  const sec=(t,rows)=>{const h=rows.join('');return h?'<section class="ds"><h3>'+t+'</h3><dl>'+h+'</dl></section>':''};
+  const uh=safeUrl(r.url),th=telHref(r.telefono),s=seg(r);
+  const mail=r.email?'<a href="mailto:'+esc(r.email)+'">'+esc(r.email)+'</a>':'';
+  const bs=s==='v'?' <b style="color:#B3261E">(vencido)</b>':s==='h'?' <b style="color:#8A5A00">(hoy)</b>':'';
+  const h='<div class="chips">'+chip(r.estado)+'</div>'
+  +(r.precio!==''?'<p class="precio" style="margin:0 0 10px">'+esc(eur(r.precio,r.moneda))+' <small>al mes</small></p>':'')
+  +'<div class="acts" style="margin:0 0 6px">'+(th?'<a class="btn pri" href="'+esc(th)+'">Llamar</a><button class="btn" type="button" data-a="cpTel" data-id="'+id+'">Copiar teléfono</button>':'')
+  +(uh?'<a class="btn" href="'+esc(uh)+'" target="_blank" rel="noopener noreferrer">Ver anuncio</a>':'')+'</div>'
+  +'<div class="acts" style="margin:0 0 12px"><button class="btn sm" type="button" data-a="edit" data-id="'+id+'">Editar</button><button class="btn sm" type="button" data-a="copy" data-id="'+id+'">Copiar ficha</button><button class="btn sm danger" type="button" data-a="del" data-id="'+id+'">Eliminar</button></div>'
+  +'<div class="acts" style="margin:0 0 12px">'+(r.direccion?'<button class="btn sm" type="button" data-a="cpDir" data-id="'+id+'">Copiar dirección</button>':'')+(r.url?'<button class="btn sm" type="button" data-a="cpUrl" data-id="'+id+'">Copiar URL</button>':'')+'<button class="btn sm" type="button" data-a="cpRes" data-id="'+id+'">Copiar resumen</button></div>'
+  +sec('Datos del anuncio',[row('Anuncio',uh?'<a href="'+esc(uh)+'" target="_blank" rel="noopener noreferrer">'+esc(r.url)+'</a>':esc(r.url),1),row('Encontrada el',fd(r.fDesc))])
+  +sec('Ubicación',[row('Localidad',r.localidad),row('Zona / barrio',r.zona),row('Dirección',r.direccion)])
+  +sec('Contacto',[row('Nombre',r.contacto),row('Tipo',r.tipo),row('Teléfono',r.telefono),row('Correo',mail,1)])
+  +sec('Condiciones económicas',[row('Precio mensual',eur(r.precio,r.moneda)),row('Precio negociado',eur(r.precioNeg,r.moneda)),row('Condiciones',r.condiciones)])
+  +sec('Estado y seguimiento',[row('Estado',r.estado),row('Último contacto',fd(r.fContacto)),row('Próxima acción',r.accion),row('Próximo seguimiento',fd(r.fProx)?fd(r.fProx)+bs:'',1),row('Visita',fd(r.fVisita))])
+  +sec('Observaciones',[row('Notas',r.obs)])
+  +'<section class="ds"><h3>Historial de seguimiento</h3><form id="nf" data-id="'+id+'" style="display:flex;gap:8px"><input type="text" id="nt" aria-label="Nueva anotación" placeholder="Ej.: Llamé, no contestó" autocomplete="off"><button class="btn pri" type="submit">Añadir anotación</button></form>'
+  +(r.historial.length?'<ul class="hist">'+r.historial.slice().sort((a,b)=>b.f.localeCompare(a.f)).map(x=>'<li><div><time>'+esc(fdt(x.f))+'</time>'+esc(x.t)+'</div><button class="btn sm danger" type="button" data-a="delNote" data-id="'+id+'" data-n="'+esc(x.id)+'" aria-label="Eliminar anotación del '+esc(fdt(x.f))+'">Eliminar</button></li>').join('')+'</ul>':'<p class="mut" style="margin:8px 0 0">Todavía no hay anotaciones.</p>')+'</section>'
+  +sec('Valoración personal',[row('Estrellas',r.val?estr(r.val):'',1),row('Motivo',r.nota)]);
+  abrir(r.titulo,h);
+}
+
+/* ===== Formulario de alta y edición ===== */
+const GRUPOS=[
+ ['Datos del anuncio',1,[['titulo','Título del anuncio','text'],['zona','Zona / barrio','text'],['localidad','Localidad','text'],['precio','Precio mensual (solo número)','dec'],['moneda','Moneda','sel',['€','$','£']],['url','URL del anuncio','url'],['telefono','Teléfono','tel'],['direccion','Dirección completa','text']]],
+ ['Contacto',0,[['contacto','Nombre del contacto','text'],['tipo','Tipo de contacto (puedes escribir otro)','list'],['email','Correo electrónico','email']]],
+ ['Estado y seguimiento',0,[['estado','Estado de la búsqueda','sel',ESTADOS],['fDesc','Fecha en que encontré el anuncio','date'],['fContacto','Fecha del último contacto','date'],['accion','Próxima acción','text'],['fProx','Fecha del próximo seguimiento','date'],['fVisita','Fecha de visita','date']]],
+ ['Condiciones y observaciones',0,[['precioNeg','Precio negociado','dec'],['condiciones','Condiciones de alquiler (fianza, gastos, duración…)','area'],['obs','Observaciones','area']]],
+ ['Valoración personal',0,[['val','Valoración','stars'],['nota','Motivo de la valoración','area']]]
+];
+function campo(f,d){
+  const [k,l,t,o]=f,id='f_'+k,v=d[k]==null?'':d[k],full=(t==='area'||t==='stars'||k==='titulo'||k==='direccion'||k==='url')?' class="full"':'';
+  let c;
+  if(t==='sel')c='<select id="'+id+'">'+o.map(x=>'<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select>';
+  else if(t==='area')c='<textarea id="'+id+'" rows="3">'+esc(v)+'</textarea>';
+  else if(t==='stars')c='<div id="stars" role="group" aria-label="Valoración de 1 a 5 estrellas">'+[1,2,3,4,5].map(n=>'<button type="button" class="st" data-s="'+n+'" aria-label="'+n+' estrella'+(n>1?'s':'')+'"></button>').join('')+'</div>';
+  else c='<input id="'+id+'" type="'+(t==='dec'||t==='url'||t==='list'?'text':t)+'"'+(t==='dec'?' inputmode="decimal"':t==='url'?' inputmode="url"':t==='list'?' list="dl-tipo"':'')+' value="'+esc(v)+'"'+(k==='titulo'?' aria-required="true"':'')+' autocomplete="off">';
+  return '<div'+full+'><label'+(t==='stars'?'':' for="'+id+'"')+'>'+l+(k==='titulo'?' <span aria-hidden="true">*</span> (obligatorio)':'')+'</label>'+c+'</div>';
+}
+function formulario(r){
+  const nuevo=!r,d=r||{estado:'Nuevo',moneda:'€',fDesc:hoy(),val:0};
+  let dirty=false,saving=false,stars=d.val|0;
+  const html='<form id="frm" novalidate><p id="ferr" class="err" role="alert" hidden></p>'
+   +GRUPOS.map(([t,op,fs])=>'<details class="sec"'+(op?' open':'')+'><summary>'+t+'</summary><div class="grid">'+fs.map(f=>campo(f,d)).join('')+'</div></details>').join('')
+   +'<div class="acts"><button class="btn pri" type="submit" id="gsv">Guardar</button><button class="btn" type="button" id="gcn">Cancelar</button></div></form>';
+  abrir(nuevo?'Añadir habitación':'Editar habitación',html,async()=>!dirty||await ask('Hay cambios sin guardar. Si cierras ahora, se perderán.',[NO('Seguir editando'),{t:'Descartar cambios',v:true,c:'danger'}]));
+  const f=$('#frm');
+  const pintaEstr=()=>f.querySelectorAll('.st').forEach(b=>{const on=+b.dataset.s<=stars;b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on)});
+  pintaEstr();
+  f.addEventListener('input',()=>dirty=true);f.addEventListener('change',()=>dirty=true);
+  f.addEventListener('click',e=>{const b=e.target.closest('.st');if(b){stars=stars===+b.dataset.s?0:+b.dataset.s;dirty=true;pintaEstr()}});
+  $('#gcn').onclick=()=>cerrar();
+  const fallo=(m,k)=>{const e=$('#ferr');e.textContent=m;e.hidden=false;const i=$('#f_'+k);if(i){const dt=i.closest('details');if(dt)dt.open=true;i.focus()}saving=false;$('#gsv').disabled=false};
+  f.addEventListener('submit',ev=>{
+    ev.preventDefault();if(saving)return;saving=true;$('#gsv').disabled=true;
+    const g=k=>$('#f_'+k).value.trim();
+    if(!g('titulo'))return fallo('Escribe el título del anuncio.','titulo');
+    const pr=parseNum(g('precio'));if(Number.isNaN(pr))return fallo('El precio debe ser un número, por ejemplo 400 o 400,50.','precio');
+    const pg=parseNum(g('precioNeg'));if(Number.isNaN(pg))return fallo('El precio negociado debe ser un número, por ejemplo 380.','precioNeg');
+    let url=g('url');
+    if(url){if(!/^https?:\/\//i.test(url))url='https://'+url;if(!safeUrl(url))return fallo('La dirección web no es válida. Revisa que esté completa.','url')}
+    const o=r?{...r}:{id:uid(),creado:new Date().toISOString(),historial:[]};
+    TEXTOS.forEach(k=>o[k]=g(k));
+    o.url=url;o.precio=pr===null?'':pr;o.precioNeg=pg===null?'':pg;o.val=stars;
+    if(r)datos[datos.indexOf(r)]=o;else datos.unshift(o);
+    if(!guardar()){if(!r)datos.shift();else datos[datos.indexOf(o)]=r;return fallo('No se pudo guardar. Descarga una copia de seguridad y prueba de nuevo.')}
+    cerrar(true);pintar();aviso('Habitación guardada');
+  });
+  setTimeout(()=>$('#f_titulo').focus(),30);
+}
+
+/* ===== Acciones sobre fichas ===== */
+async function borrar(r){
+  const ok=await ask('¿Eliminar «<b>'+esc(r.titulo)+'</b>»? Se borrará de forma definitiva, junto con su historial.',[NO(),{t:'Eliminar',v:true,c:'danger fill'}]);
+  if(!ok)return;
+  datos=datos.filter(x=>x!==r);guardar();cerrar(true);pintar();aviso('Habitación eliminada');
+}
+function duplicar(r){
+  const c=norm({...r,id:uid(),historial:[],titulo:r.titulo+' (copia)',creado:new Date().toISOString()});
+  datos.unshift(c);guardar();cerrar(true);pintar();aviso('Copia creada. Puedes editarla ahora.');formulario(c);
+}
+/* Llamar: abre el marcador y, si no se abre, ofrece copiar el número */
+function llamar(href){
+  const num=href.slice(4);let fue=false;const marca=()=>{fue=true};
+  window.addEventListener('pagehide',marca,{once:true});window.addEventListener('blur',marca,{once:true});document.addEventListener('visibilitychange',marca,{once:true});
+  try{window.location.href=href}catch(x){}
+  setTimeout(async()=>{
+    if(fue)return;
+    if(await ask('No se ha abierto el teléfono para llamar.<br>Número: <b>'+esc(num)+'</b><br><br>Puedes copiarlo y pegarlo en la app de llamadas. Si abres esta página desde otra aplicación, ábrela mejor en el navegador (Chrome).',[NO('Cerrar'),{t:'Copiar teléfono',v:true,c:'pri'}]))copiar(num,'Teléfono copiado');
+  },1500);
+}
+document.addEventListener('click',async e=>{
+  const tl=e.target.closest('a[href^="tel:"]');
+  if(tl){e.preventDefault();return llamar(tl.getAttribute('href'))}
+  const k=e.target.closest('[data-k]');
+  if(k){const v=k.dataset.k;
+    if(v==='all'){S.est='';S.seg=''}else if(v==='venc'){S.seg=S.seg==='v'?'':'v';S.est=''}else{S.est=S.est===v?'':v;S.seg=''}
+    return pintar()}
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,r=datos.find(x=>x.id===b.dataset.id);
+  if(a==='nuevo')return formulario();
+  if(a==='limpiar')return limpiar();
+  if(!r&&a!=='delNote')return;
+  if(a==='det')detalle(r.id);
+  else if(a==='edit')formulario(r);
+  else if(a==='copy')duplicar(r);
+  else if(a==='del')borrar(r);
+  else if(a==='cpTel')copiar(r.telefono,'Teléfono copiado');
+  else if(a==='cpDir')copiar(r.direccion,'Dirección copiada');
+  else if(a==='cpUrl')copiar(r.url,'URL copiada');
+  else if(a==='cpRes')copiar(resumen(r),'Resumen copiado');
+  else if(a==='delNote'){
+    const rr=datos.find(x=>x.id===b.dataset.id);if(!rr)return;
+    if(await ask('¿Eliminar esta anotación del historial?',[NO(),{t:'Eliminar',v:true,c:'danger fill'}])){rr.historial=rr.historial.filter(h=>h.id!==b.dataset.n);guardar();detalle(rr.id);aviso('Anotación eliminada')}
+  }
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='nf')return;e.preventDefault();
+  const r=datos.find(x=>x.id===e.target.dataset.id),t=$('#nt').value.trim();
+  if(!r||!t){$('#nt').focus();return}
+  r.historial.push({id:uid(),f:new Date().toISOString(),t});
+  guardar();detalle(r.id);pintar();aviso('Anotación añadida');$('#nt').focus();
+});
+
+/* ===== Copias de seguridad ===== */
+function panelDatos(){
+  abrir('Datos y copias de seguridad',
+  '<section class="ds"><h3>Dónde se guardan tus datos</h3><p>Las '+datos.length+' habitaciones se guardan solo en este navegador y en este dispositivo. No se sincronizan con otros aparatos ni se envían a ningún servidor. Si borras los datos del navegador, se pierden: por eso conviene descargar una copia de vez en cuando.</p></section>'
+  +'<section class="ds"><h3>Guardar una copia</h3><p class="mut">Descarga un archivo con todas las fichas y sus historiales.</p><button class="btn pri" type="button" id="exp">Descargar copia de seguridad</button></section>'
+  +'<section class="ds"><h3>Recuperar una copia</h3><p class="mut">Sirve para pasar tus datos a otro navegador o dispositivo. Elige un archivo descargado antes desde aquí. Antes de cambiar nada, te preguntaré qué hacer.</p><label class="btn" for="imp" tabindex="0" id="impl">Elegir archivo de copia</label><input type="file" id="imp" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></section>');
+}
+function exportar(){
+  const f=hoy(),blob=new Blob([JSON.stringify({app:'Mi búsqueda de vivienda',version:1,exportado:new Date().toISOString(),habitaciones:datos},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='habitaciones_backup_'+f+'.json';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);aviso('Copia descargada');
+}
+async function importar(file){
+  const mal='El archivo no es una copia válida de esta aplicación. No se ha cambiado nada.';
+  let j;try{j=JSON.parse(await file.text())}catch(e){return aviso(mal,'err')}
+  const arr=Array.isArray(j)?j:j&&Array.isArray(j.habitaciones)?j.habitaciones:null;
+  if(!arr)return aviso(mal,'err');
+  const ok=arr.map(norm).filter(Boolean),malas=arr.length-ok.length;
+  if(!ok.length)return aviso(mal,'err');
+  const m=await ask('El archivo contiene <b>'+ok.length+'</b> habitaciones'+(malas?' ('+malas+' incompletas se ignorarán)':'')+'. Ahora tienes <b>'+datos.length+'</b> guardadas.<br><br>¿Qué quieres hacer?',[NO(),{t:'Añadir a las actuales',v:'add',c:'pri'},{t:'Sustituir todas las actuales',v:'rep',c:'danger'}]);
+  if(!m)return;
+  if(m==='rep'){
+    if(!await ask('Se <b>reemplazarán las '+datos.length+' habitaciones actuales</b> por las '+ok.length+' del archivo. Esto no se puede deshacer.',[NO(),{t:'Sí, sustituir',v:true,c:'danger fill'}]))return;
+    datos=ok;guardar();pintar();cerrar(true);return aviso('Datos sustituidos: '+ok.length+' habitaciones');
+  }
+  const sig=r=>sn([r.titulo,r.telefono,r.url].join('|')),ids=new Set(datos.map(x=>x.id)),sigs=new Set(datos.map(sig));
+  let n=0;ok.forEach(r=>{if(ids.has(r.id)||sigs.has(sig(r)))return;ids.add(r.id);sigs.add(sig(r));datos.push(r);n++});
+  guardar();pintar();cerrar(true);aviso(n+' añadidas'+(ok.length-n?' · '+(ok.length-n)+' ya existían y se omitieron':''));
+}
+document.addEventListener('change',e=>{if(e.target.id==='imp'&&e.target.files[0]){importar(e.target.files[0]);e.target.value=''}});
+document.addEventListener('click',e=>{if(e.target.id==='exp')exportar()});
+document.addEventListener('keydown',e=>{if(e.target.id==='impl'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('#imp').click()}});
+
+/* ===== Eventos de la pantalla principal ===== */
+function limpiar(){Object.assign(S,{q:'',est:'',loc:'',zona:'',min:'',max:'',tel:'',seg:'',vis:'',ord:'fd'});['q','fMin','fMax'].forEach(i=>$('#'+i).value='');['fTel','fVis','ord'].forEach(i=>$('#'+i).selectedIndex=0);pintar()}
+[['q','q'],['fEst','est'],['fLoc','loc'],['fZona','zona'],['fMin','min'],['fMax','max'],['fTel','tel'],['fSeg','seg'],['fVis','vis'],['ord','ord']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{S[k]=e.target.value;pintar()}));
+$('#limpiar').onclick=limpiar;
+$('#nuevo').onclick=()=>formulario();
+$('#datos').onclick=panelDatos;
+$('#sh-x').onclick=()=>cerrar();
+sh.addEventListener('mousedown',e=>{if(e.target===sh)cerrar()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(cancelConf)cancelConf();else if(!sh.hidden)cerrar()});
+
+/* ===== Inicio ===== */
+$('#fav').href='data:image/svg+xml,'+encodeURIComponent($('#logo').outerHTML);
+cargar();pintar();
+})();
+</script>
+</body>
+</html>
