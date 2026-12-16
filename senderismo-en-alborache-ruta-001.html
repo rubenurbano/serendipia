@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senderismo en Alborache- Ruta 001 by Rubén Sbarsky</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono para datos GPS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet CSS para mapa interactivo real de Alborache -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            palette: {
+              pastel: '#FFD7D9',     // Rosa pastel
+              salmon: '#F99490',     // Rosa salmón
+              terracotta: '#DD6450', // Terracota
+              sienna: '#A74926',     // Siena
+              espresso: '#603218',   // Café expreso
+              cream: '#FFF8F7',      // Superficie clara derivada de #FFD7D9
+              blush: '#FFECEE',      // Superficie secundaria cálida
+              bark: '#1F1008',       // Fondo modo oscuro derivado de #603218
+              barkCard: '#2D170C',   // Tarjetas modo oscuro
+              barkBorder: '#4D2815', // Bordes modo oscuro
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-palette-cream text-palette-espresso dark:bg-palette-bark dark:text-[#FFF1F0] font-sans antialiased selection:bg-palette-pastel selection:text-palette-espresso overflow-x-hidden pb-24 md:pb-12 transition-colors duration-300">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER FIJO CON MENÚ SÁNDWICH, NAVEGACIÓN POR PESTAÑAS Y BOTÓN INICIO -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/90 dark:bg-palette-bark/90 border-b border-palette-pastel/90 dark:border-palette-barkBorder transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between gap-3">
+      
+      <!-- Izquierda: Botón Menú Sándwich + Identidad -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="btn-open-drawer"
+          type="button"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="sandwich-drawer"
+          class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-palette-pastel/45 hover:bg-palette-pastel text-palette-espresso hover:text-palette-sienna dark:bg-palette-barkCard dark:hover:bg-palette-espresso dark:text-palette-pastel border border-palette-pastel dark:border-palette-barkBorder transition-all active:scale-95 shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h11" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          onclick="navigateToTab('inicio', true)"
+          class="flex items-center gap-2.5 text-left group min-w-0 focus:outline-none"
+          title="Ir al inicio"
+        >
+          <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-palette-terracotta to-palette-espresso text-white flex items-center justify-center shadow-md shadow-palette-sienna/25 shrink-0 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-8 4 5 3-4 5 7H3z" />
+            </svg>
+          </span>
+          <div class="truncate">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-palette-sienna dark:text-palette-salmon leading-none">Ruta 001 · SL-CV 31</p>
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-palette-espresso dark:text-white truncate">Senderismo en Alborache</h1>
+          </div>
+        </button>
+      </div>
+
+      <!-- Centro: Pestañas de navegación en escritorio -->
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-1 p-1 rounded-2xl bg-palette-pastel/35 dark:bg-palette-barkCard border border-palette-pastel/80 dark:border-palette-barkBorder">
+        <button data-tab-btn="inicio" onclick="navigateToTab('inicio')" class="tab-nav-desktop px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">Inicio</button>
+        <button data-tab-btn="ruta" onclick="navigateToTab('ruta')" class="tab-nav-desktop px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">Paso a Paso</button>
+        <button data-tab-btn="mapa" onclick="navigateToTab('mapa')" class="tab-nav-desktop px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">Mapa GPS</button>
+        <button data-tab-btn="guia" onclick="navigateToTab('guia')" class="tab-nav-desktop px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">Señales y Equipo</button>
+        <button data-tab-btn="ficha" onclick="navigateToTab('ficha')" class="tab-nav-desktop px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">Ficha y Créditos</button>
+      </nav>
+
+      <!-- Derecha: Botón Regresar a Inicio + Modo Oscuro -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="btn-quick-home"
+          type="button"
+          onclick="navigateToTab('inicio', true)"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-palette-sienna hover:bg-palette-espresso text-white text-xs font-bold shadow-sm shadow-palette-sienna/25 transition-all active:scale-95"
+          title="Regresar al inicio desde cualquier lugar"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span class="hidden sm:inline">Inicio</span>
+        </button>
+
+        <button
+          id="btn-theme-toggle"
+          type="button"
+          aria-label="Cambiar tema claro u oscuro"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-palette-pastel/45 hover:bg-palette-pastel dark:bg-palette-barkCard dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel border border-palette-pastel dark:border-palette-barkBorder transition-all active:scale-95"
+        >
+          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra secundaria de pestañas para tablet (visible entre sm y lg) -->
+    <div class="hidden sm:flex lg:hidden items-center justify-center gap-1.5 px-4 pb-2.5 overflow-x-auto">
+      <button data-tab-btn="inicio" onclick="navigateToTab('inicio')" class="tab-nav-desktop px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap">Inicio</button>
+      <button data-tab-btn="ruta" onclick="navigateToTab('ruta')" class="tab-nav-desktop px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap">Paso a Paso</button>
+      <button data-tab-btn="mapa" onclick="navigateToTab('mapa')" class="tab-nav-desktop px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap">Mapa GPS</button>
+      <button data-tab-btn="guia" onclick="navigateToTab('guia')" class="tab-nav-desktop px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap">Señales y Equipo</button>
+      <button data-tab-btn="ficha" onclick="navigateToTab('ficha')" class="tab-nav-desktop px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap">Ficha y Créditos</button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MENÚ SÁNDWICH DESLIZABLE (OFF-CANVAS DRAWER)                          -->
+  <!-- ===================================================================== -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-palette-espresso/55 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" onclick="closeDrawer()"></div>
+
+  <aside
+    id="sandwich-drawer"
+    aria-label="Menú lateral de navegación"
+    class="fixed top-0 left-0 z-50 h-full w-[86%] max-w-sm bg-white dark:bg-palette-barkCard border-r border-palette-pastel dark:border-palette-barkBorder shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto"
+  >
+    <div class="p-5 space-y-6">
+      <!-- Cabecera del menú sándwich -->
+      <div class="flex items-center justify-between gap-3 pb-4 border-b border-palette-pastel/70 dark:border-palette-barkBorder">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-palette-terracotta to-palette-espresso text-white flex items-center justify-center shadow-lg shadow-palette-sienna/25">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-8 4 5 3-4 5 7H3z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-palette-sienna dark:text-palette-salmon">Guía Digital Premium</p>
+            <h2 class="text-sm font-extrabold text-palette-espresso dark:text-white leading-tight">Alborache · Ruta 001</h2>
+          </div>
+        </div>
+        <button
+          id="btn-close-drawer"
+          type="button"
+          onclick="closeDrawer()"
+          aria-label="Cerrar menú"
+          class="w-10 h-10 rounded-2xl bg-palette-pastel/45 hover:bg-palette-pastel dark:bg-palette-bark dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel flex items-center justify-center transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Indicador de progreso de la ruta dentro del menú -->
+      <div class="p-4 rounded-2xl bg-palette-pastel/35 dark:bg-palette-espresso/40 border border-palette-salmon/45 dark:border-palette-sienna/60">
+        <div class="flex items-center justify-between text-xs font-bold mb-2">
+          <span class="text-palette-espresso dark:text-palette-pastel">Progreso del recorrido</span>
+          <span id="drawer-progress-text" class="font-mono text-palette-sienna dark:text-palette-salmon">0/6 hitos</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-white dark:bg-palette-bark overflow-hidden">
+          <div id="drawer-progress-bar" class="h-full rounded-full bg-gradient-to-r from-palette-sienna via-palette-terracotta to-palette-salmon transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Enlaces principales del menú sándwich -->
+      <div class="space-y-1.5">
+        <p class="px-3 text-[11px] font-bold uppercase tracking-widest text-palette-sienna/70 dark:text-palette-salmon/70 mb-2">Secciones de la App</p>
+
+        <button onclick="navigateToTab('inicio', true); closeDrawer();" data-drawer-btn="inicio" class="drawer-link w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-sm font-semibold transition-all text-left">
+          <span class="w-8 h-8 rounded-xl bg-palette-pastel/80 dark:bg-palette-espresso text-palette-espresso dark:text-palette-pastel flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          </span>
+          <div>
+            <span class="block leading-tight">Inicio y Bienvenida</span>
+            <span class="text-[11px] font-normal text-palette-espresso/70 dark:text-palette-pastel/70">Cómo llegar sin conocer Alborache</span>
+          </div>
+        </button>
+
+        <button onclick="navigateToTab('ruta', true); closeDrawer();" data-drawer-btn="ruta" class="drawer-link w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-sm font-semibold transition-all text-left">
+          <span class="w-8 h-8 rounded-xl bg-palette-salmon/40 dark:bg-palette-sienna/50 text-palette-sienna dark:text-palette-pastel flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+          </span>
+          <div>
+            <span class="block leading-tight">Recorrido Paso a Paso</span>
+            <span class="text-[11px] font-normal text-palette-espresso/70 dark:text-palette-pastel/70">6 tramos con links a Google Maps</span>
+          </div>
+        </button>
+
+        <button onclick="navigateToTab('mapa', true); closeDrawer();" data-drawer-btn="mapa" class="drawer-link w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-sm font-semibold transition-all text-left">
+          <span class="w-8 h-8 rounded-xl bg-palette-terracotta/25 dark:bg-palette-terracotta/30 text-palette-terracotta dark:text-palette-salmon flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+          </span>
+          <div>
+            <span class="block leading-tight">Mapa Interactivo GPS</span>
+            <span class="text-[11px] font-normal text-palette-espresso/70 dark:text-palette-pastel/70">Capas topográficas y ubicación real</span>
+          </div>
+        </button>
+
+        <button onclick="navigateToTab('guia', true); closeDrawer();" data-drawer-btn="guia" class="drawer-link w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-sm font-semibold transition-all text-left">
+          <span class="w-8 h-8 rounded-xl bg-palette-sienna/15 dark:bg-palette-sienna/40 text-palette-sienna dark:text-palette-pastel flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </span>
+          <div>
+            <span class="block leading-tight">Señales SL-CV 31 y Equipo</span>
+            <span class="text-[11px] font-normal text-palette-espresso/70 dark:text-palette-pastel/70">Balizas, descarga GPX y mochila</span>
+          </div>
+        </button>
+
+        <button onclick="navigateToTab('ficha', true); closeDrawer();" data-drawer-btn="ficha" class="drawer-link w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-sm font-semibold transition-all text-left">
+          <span class="w-8 h-8 rounded-xl bg-palette-espresso/15 dark:bg-palette-espresso text-palette-espresso dark:text-palette-pastel flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          </span>
+          <div>
+            <span class="block leading-tight">Ficha Técnica y Créditos</span>
+            <span class="text-[11px] font-normal text-palette-espresso/70 dark:text-palette-pastel/70">Directorio Maps, perfil y autoría</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Accesos rápidos de seguridad y navegación inmediata -->
+      <div class="pt-4 border-t border-palette-pastel/70 dark:border-palette-barkBorder space-y-2.5">
+        <p class="px-3 text-[11px] font-bold uppercase tracking-widest text-palette-sienna/70 dark:text-palette-salmon/70">Navegación Rápida Maps</p>
+
+        <a
+          href="https://www.google.com/maps/dir/?api=1&destination=Calle+Parque+San+Jaime,+46369+Alborache,+Valencia&travelmode=walking"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full flex items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-palette-sienna hover:bg-palette-espresso text-white text-xs font-bold shadow-md shadow-palette-sienna/20 transition-all"
+        >
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            Volver al coche (Parque San Jaime)
+          </span>
+          <span>↗</span>
+        </a>
+
+        <button
+          type="button"
+          onclick="downloadGPX(); closeDrawer();"
+          class="w-full flex items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-palette-pastel/45 hover:bg-palette-pastel dark:bg-palette-bark dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel text-xs font-bold transition-all"
+        >
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-palette-sienna dark:text-palette-salmon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            Descargar Track GPS (.GPX)
+          </span>
+          <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-palette-terracotta text-white">GPX</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Pie del Menú Sándwich con Créditos Oficiales -->
+    <div class="p-4 bg-palette-pastel/30 dark:bg-palette-bark/90 border-t border-palette-pastel dark:border-palette-barkBorder">
+      <p class="text-[10px] font-mono leading-relaxed text-palette-espresso/85 dark:text-palette-pastel/85 font-semibold">
+        CRÉDITOS: RUBÉN SBARSKY.  FECHA 📆 : 11/12/2026. HORA 🕰: 09:45:32. VALENCIA
+      </p>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEDOR PRINCIPAL DE LAS PESTAÑAS                                  -->
+  <!-- ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 space-y-8">
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 1: INICIO (PORTADA EDITORIAL, STATS Y GUÍA PARA PRINCIPIANTES) -->
+    <!-- =================================================================== -->
+    <section id="tab-inicio" class="tab-panel space-y-6 sm:space-y-8">
+
+      <!-- Hero Card Premium -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-palette-espresso via-[#7D361C] to-palette-sienna text-white shadow-2xl shadow-palette-espresso/25 border border-palette-sienna/60">
+        <!-- Fondo Topográfico SVG Decorativo -->
+        <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice" fill="none">
+          <path d="M-50 420 C 150 320, 320 460, 520 350 C 700 250, 780 340, 960 220" stroke="#F99490" stroke-width="1.5" />
+          <path d="M-50 370 C 170 260, 340 410, 540 290 C 710 190, 800 280, 960 160" stroke="#FFD7D9" stroke-width="1.2" />
+          <path d="M-50 310 C 190 200, 360 350, 560 230 C 730 130, 820 220, 960 100" stroke="#F99490" stroke-width="1" />
+          <path d="M-50 240 C 210 140, 380 280, 580 170 C 750 80, 840 160, 960 40" stroke="#FFD7D9" stroke-width="0.8" />
+          <circle cx="720" cy="140" r="150" fill="url(#glowHero)" opacity="0.55" />
+          <defs>
+            <radialGradient id="glowHero" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(720 140) rotate(90) scale(150)">
+              <stop stop-color="#DD6450" />
+              <stop offset="1" stop-color="#DD6450" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+        </svg>
+
+        <div class="relative z-10 p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-5">
+            <!-- Badges superiores -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-palette-terracotta/35 border border-palette-salmon/50 text-palette-pastel text-xs font-bold">
+                <span class="w-2 h-2 rounded-full bg-palette-salmon animate-pulse"></span>
+                Alborache · Hoya de Buñol (Valencia)
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-palette-pastel text-xs font-semibold">
+                Sendero Local SL-CV 31
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-palette-pastel/20 border border-palette-pastel/40 text-white text-xs font-semibold">
+                Ideal si es tu 1.ª vez
+              </span>
+            </div>
+
+            <!-- Título principal exacto solicitado -->
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.1] text-white">
+              Senderismo en Alborache- Ruta 001 <span class="text-palette-pastel block sm:inline">by Rubén Sbarsky</span>
+            </h2>
+
+            <p class="text-sm sm:text-base text-palette-pastel/95 max-w-2xl leading-relaxed">
+              Guía interactiva diseñada para que disfrutes sin perderte de este recorrido circular de <strong>2 horas</strong> por el corazón natural de Alborache: desde el casco urbano (<strong>Parque San Jaime</strong>) hacia el <strong>Barranco del Conde y Charco Azul</strong>, subiendo al entorno del <strong>Albergue Actio</strong> y regresando por el refrescante paseo de ribera del <strong>Molino Galán</strong>.
+            </p>
+
+            <!-- Botones de acción principales (CTA) -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=Calle+Parque+San+Jaime,+46369+Alborache,+Valencia&travelmode=driving"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-palette-pastel hover:bg-white text-palette-espresso font-extrabold text-sm shadow-lg shadow-palette-espresso/30 transition-all active:scale-95"
+              >
+                <svg class="w-5 h-5 text-palette-sienna" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Ir al Inicio en Google Maps (Coche)
+              </a>
+
+              <button
+                type="button"
+                onclick="navigateToTab('ruta', true)"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-palette-terracotta hover:bg-palette-salmon hover:text-palette-espresso text-white font-bold text-sm border border-palette-salmon/40 shadow-md transition-all active:scale-95"
+              >
+                Empezar Guía Paso a Paso
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+
+              <a
+                href="https://www.google.com/maps/dir/?api=1&origin=Calle+Parque+San+Jaime,+46369+Alborache,+Valencia&destination=Calle+Parque+San+Jaime,+46369+Alborache,+Valencia&waypoints=39.39975,-0.77378|Albergue+Actio,+Partida+Malenas,+46369+Alborache,+Valencia|Polideportivo,+46369+Alborache,+Valencia|39.393833,-0.767867&travelmode=walking"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-palette-pastel font-semibold text-sm border border-palette-pastel/30 backdrop-blur-md transition-all active:scale-95"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
+                Ruta Completa en Google Maps ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Tarjeta de Resumen Rápido en Hero -->
+          <div class="lg:col-span-4">
+            <div class="rounded-3xl bg-palette-espresso/45 backdrop-blur-xl border border-palette-salmon/30 p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-palette-pastel">Resumen del Track</span>
+                <span class="px-2.5 py-1 rounded-full bg-palette-terracotta/45 text-palette-pastel font-mono text-[11px] font-bold">CIRCULAR</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-2xl bg-black/20 border border-palette-pastel/15">
+                  <p class="text-[11px] text-palette-pastel/80 font-medium">Duración</p>
+                  <p class="text-xl font-black text-white mt-0.5">2 h</p>
+                  <p class="text-[10px] text-palette-salmon">Ritmo tranquilo</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-black/20 border border-palette-pastel/15">
+                  <p class="text-[11px] text-palette-pastel/80 font-medium">Distancia aprox.</p>
+                  <p class="text-xl font-black text-white mt-0.5">5,4 km</p>
+                  <p class="text-[10px] text-palette-salmon">6 hitos clave</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-black/20 border border-palette-pastel/15">
+                  <p class="text-[11px] text-palette-pastel/80 font-medium">Dificultad</p>
+                  <p class="text-lg font-black text-white mt-0.5">Fácil-Mod.</p>
+                  <p class="text-[10px] text-palette-pastel">Sendas de tierra</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-black/20 border border-palette-pastel/15">
+                  <p class="text-[11px] text-palette-pastel/80 font-medium">Señalización</p>
+                  <div class="flex items-center gap-1.5 mt-1.5">
+                    <span class="w-6 h-2 rounded-sm bg-white block"></span>
+                    <span class="w-6 h-2 rounded-sm bg-emerald-500 block"></span>
+                  </div>
+                  <p class="text-[10px] text-palette-salmon mt-1">SL-CV 31</p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="navigateToTab('mapa', true)"
+                class="w-full py-3 rounded-2xl bg-white text-palette-espresso hover:bg-palette-pastel font-extrabold text-xs flex items-center justify-center gap-2 transition-all active:scale-95"
+              >
+                <svg class="w-4 h-4 text-palette-sienna" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                Explorar Mapa Interactivo de Alborache
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERTA CRÍTICA PARA QUIEN NO CONOCE ALBORACHE (ANTI-CONFUSIÓN CHULILLA) -->
+      <div class="rounded-3xl bg-palette-pastel/45 dark:bg-palette-espresso/45 border-2 border-palette-terracotta/70 dark:border-palette-terracotta p-5 sm:p-6 flex flex-col sm:flex-row gap-4 items-start shadow-sm">
+        <div class="w-12 h-12 rounded-2xl bg-palette-terracotta text-white flex items-center justify-center shrink-0 shadow-md shadow-palette-terracotta/25">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div class="space-y-2 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-palette-espresso dark:text-palette-pastel">Aviso muy importante si no conoces Alborache</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-palette-sienna text-white text-[11px] font-bold">¡No te confundas de Charco Azul!</span>
+          </div>
+          <p class="text-sm text-palette-espresso/90 dark:text-[#FFE7E8] leading-relaxed">
+            Si escribes «Charco Azul» manualmente en Google Maps, el buscador suele enviar al famoso <strong>Charco Azul de Chulilla</strong> (a casi 1 hora en coche). El <strong>Charco Azul de Alborache</strong> es un rincón local más recogido y auténtico situado dentro del <strong>Barranco del Conde</strong>. Por eso, en esta app todos los botones llevan <strong>coordenadas GPS exactas de Alborache</strong> para que nunca te desvíes.
+          </p>
+          <p class="text-xs text-palette-sienna dark:text-palette-salmon font-semibold">
+            Además, Google Maps no siempre dibuja las sendas estrechas de tierra dentro del barranco: usa nuestros hitos paso a paso, sigue las marcas <strong>blancas y verdes del SL-CV 31</strong> o descarga el archivo <strong>.GPX</strong> incluido.
+          </p>
+        </div>
+      </div>
+
+      <!-- GUÍA RÁPIDA DE LOS 3 GRANDES BLOQUES DEL RECORRIDO -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-palette-sienna dark:text-palette-salmon">Visión General</p>
+            <h3 class="text-2xl font-black tracking-tight text-palette-espresso dark:text-white">Cómo está estructurado tu recorrido</h3>
+          </div>
+          <button onclick="navigateToTab('ruta', true)" class="text-sm font-bold text-palette-sienna dark:text-palette-salmon hover:underline inline-flex items-center gap-1 self-start sm:self-auto">
+            Ver los 6 pasos detallados →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Bloque 1 -->
+          <article class="rounded-3xl bg-white dark:bg-palette-barkCard border border-palette-pastel/90 dark:border-palette-barkBorder p-6 shadow-sm hover:shadow-xl hover:shadow-palette-sienna/10 hover:-translate-y-1 transition-all flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-2xl bg-palette-pastel/80 dark:bg-palette-espresso text-palette-espresso dark:text-palette-pastel font-black text-base flex items-center justify-center">01</span>
+                <span class="text-xs font-mono font-semibold text-palette-sienna/80 dark:text-palette-salmon">00:00 – 00:15</span>
+              </div>
+              <h4 class="text-lg font-extrabold text-palette-espresso dark:text-white">Inicio en el pueblo · Calle Parque San Jaime</h4>
+              <p class="text-sm text-palette-espresso/80 dark:text-[#F8DDDC] leading-relaxed">
+                Punto cómodo en el casco urbano de Alborache para aparcar el coche sin complicaciones y tomar la salida señalizada del sendero local <strong>SL-CV 31</strong>.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-palette-pastel/60 dark:border-palette-barkBorder">
+              <a
+                href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJJdre-mfjYA0RJ2iSre-tTvg"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-white text-xs font-bold transition-colors"
+              >
+                Abrir en Maps ↗
+              </a>
+              <button
+                type="button"
+                onclick="focusWaypointOnMap(0)"
+                class="px-3.5 py-2.5 rounded-xl bg-palette-pastel/55 hover:bg-palette-pastel dark:bg-palette-bark dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel text-xs font-bold transition-colors"
+              >
+                Ver en Mapa
+              </button>
+            </div>
+          </article>
+
+          <!-- Bloque 2 -->
+          <article class="rounded-3xl bg-white dark:bg-palette-barkCard border border-palette-pastel/90 dark:border-palette-barkBorder p-6 shadow-sm hover:shadow-xl hover:shadow-palette-sienna/10 hover:-translate-y-1 transition-all flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-2xl bg-palette-salmon/40 dark:bg-palette-terracotta/35 text-palette-sienna dark:text-palette-pastel font-black text-base flex items-center justify-center">02</span>
+                <span class="text-xs font-mono font-semibold text-palette-sienna/80 dark:text-palette-salmon">00:15 – 01:10</span>
+              </div>
+              <h4 class="text-lg font-extrabold text-palette-espresso dark:text-white">Charco Azul y Albergue Actio</h4>
+              <p class="text-sm text-palette-espresso/80 dark:text-[#F8DDDC] leading-relaxed">
+                Siguiendo las marcas blancas y verdes del SL-CV 31 hacia el noroeste bajarás al <strong>Barranco del Conde (Charco Azul)</strong> y subirás hacia el <strong>Albergue Actio (Partida Malenas)</strong>.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-palette-pastel/60 dark:border-palette-barkBorder">
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=39.39975,-0.77378&travelmode=walking"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-palette-terracotta hover:bg-palette-sienna text-white text-xs font-bold transition-colors"
+              >
+                Charco Azul Maps ↗
+              </a>
+              <a
+                href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJJ4FkWGLjYA0R5kKVhp9BWvM"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 py-2.5 rounded-xl bg-palette-pastel/55 hover:bg-palette-pastel dark:bg-palette-bark dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel text-xs font-bold transition-colors"
+              >
+                Actio ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Bloque 3 -->
+          <article class="rounded-3xl bg-white dark:bg-palette-barkCard border border-palette-pastel/90 dark:border-palette-barkBorder p-6 shadow-sm hover:shadow-xl hover:shadow-palette-sienna/10 hover:-translate-y-1 transition-all flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-2xl bg-palette-sienna/20 dark:bg-palette-sienna/45 text-palette-espresso dark:text-palette-pastel font-black text-base flex items-center justify-center">03</span>
+                <span class="text-xs font-mono font-semibold text-palette-sienna/80 dark:text-palette-salmon">01:10 – 02:00</span>
+              </div>
+              <h4 class="text-lg font-extrabold text-palette-espresso dark:text-white">Tramo de ribera · Molino Galán</h4>
+              <p class="text-sm text-palette-espresso/80 dark:text-[#F8DDDC] leading-relaxed">
+                Desde el polideportivo o el antiguo camino de Chiva enlazarás con el paseo frondoso junto al río hacia el <strong>Molino Galán</strong> para regresar al Parque San Jaime completando las 2 horas.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-palette-pastel/60 dark:border-palette-barkBorder">
+              <a
+                href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJj0rgLEPjYA0Ra3L4HcqcJjM"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-palette-espresso hover:bg-palette-sienna text-white text-xs font-bold transition-colors"
+              >
+                Molino Galán Maps ↗
+              </a>
+              <button
+                type="button"
+                onclick="focusWaypointOnMap(4)"
+                class="px-3.5 py-2.5 rounded-xl bg-palette-pastel/55 hover:bg-palette-pastel dark:bg-palette-bark dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel text-xs font-bold transition-colors"
+              >
+                Ver en Mapa
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- BANNER DE UTILIDADES PREMIUM (GPX + VERIFICADO) -->
+      <div class="rounded-3xl bg-white dark:bg-palette-barkCard border border-palette-pastel/90 dark:border-palette-barkBorder p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-palette-pastel/70 dark:bg-palette-espresso text-palette-sienna dark:text-palette-pastel flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-palette-espresso dark:text-white">¿Prefieres llevar el track en Wikiloc, Komoot o reloj GPS?</h3>
+            <p class="text-sm text-palette-espresso/75 dark:text-palette-pastel/80 mt-0.5">
+              Genera y descarga al instante el archivo <strong>.GPX</strong> con todos los waypoints verificados de esta ruta en Alborache.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="downloadGPX()"
+          class="w-full md:w-auto px-5 py-3.5 rounded-2xl bg-palette-espresso hover:bg-palette-sienna dark:bg-palette-terracotta dark:hover:bg-palette-sienna text-white font-bold text-sm transition-all active:scale-95 shrink-0 flex items-center justify-center gap-2 shadow-md"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Descargar Track .GPX
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 2: RECORRIDO PASO A PASO INTERACTIVO CON GOOGLE MAPS        -->
+    <!-- =================================================================== -->
+    <section id="tab-ruta" class="tab-panel hidden space-y-6">
+      <!-- Encabezado y barra de progreso -->
+      <div class="rounded-3xl bg-white dark:bg-palette-barkCard border border-palette-pastel/90 dark:border-palette-barkBorder p-6 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-palette-pastel/80 dark:bg-palette-espresso text-palette-sienna dark:text-palette-pastel text-[11px] font-bold uppercase tracking-wider">Modo Copiloto</span>
+              <span class="text-xs font-mono text-palette-sienna/80 dark:text-palette-salmon">6 hitos · 2 horas</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-palette-espresso dark:text-white">Recorrido Paso a Paso en Alborache</h2>
+            <p class="text-sm text-palette-espresso/75 dark:text-palette-pastel/80 mt-1">
+              Marca cada punto al superarlo y pulsa los botones de <strong>Google Maps</strong> para navegar en tiempo real de un punto al siguiente.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="navigateToTab('inicio', true)"
+              class="px-4 py-2.5 rounded-2xl bg-palette-pastel/55 hover:bg-palette-pastel dark:bg-palette-bark dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel text-xs font-bold transition-all"
+            >
+              ← Volver a Inicio
+            </button>
+            <button
+              type="button"
+              onclick="resetRouteProgress()"
+              class="px-4 py-2.5 rounded-2xl bg-palette-terracotta/15 hover:bg-palette-terracotta/25 dark:bg-palette-terracotta/25 dark:hover:bg-palette-terracotta/40 text-palette-sienna dark:text-palette-pastel text-xs font-bold transition-all"
+            >
+              Reiniciar progreso
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de progreso interactiva -->
+        <div class="p-4 rounded-2xl bg-palette-blush/70 dark:bg-palette-bark/70 border border-palette-pastel/80 dark:border-palette-barkBorder">
+          <div class="flex items-center justify-between text-xs font-bold mb-2">
+            <span class="text-palette-espresso dark:text-palette-pastel">Avance de la ruta actual</span>
+            <span id="route-progress-label" class="font-mono text-palette-sienna dark:text-palette-salmon">0% completado (0 de 6)</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-white dark:bg-palette-barkCard overflow-hidden">
+            <div id="route-progress-bar" class="h-full rounded-full bg-gradient-to-r from-palette-sienna via-palette-terracotta to-palette-salmon transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista dinámica de los 6 pasos -->
+      <div id="steps-container" class="space-y-4"></div>
+
+      <!-- Enlace final a ruta completa en Google Maps -->
+      <div class="rounded-3xl bg-gradient-to-r from-palette-sienna via-palette-espresso to-palette-sienna text-white p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
+        <div>
+          <h3 class="text-lg font-extrabold">¿Quieres lanzar toda la ruta circular en Google Maps?</h3>
+          <p class="text-xs sm:text-sm text-palette-pastel/90 mt-1">Abre los 5 puntos encadenados en modo a pie directamente en la app de Google Maps de tu móvil.</p>
+        </div>
+        <a
+          href="https://www.google.com/maps/dir/?api=1&origin=Calle+Parque+San+Jaime,+46369+Alborache,+Valencia&destination=Calle+Parque+San+Jaime,+46369+Alborache,+Valencia&waypoints=39.39975,-0.77378|Albergue+Actio,+Partida+Malenas,+46369+Alborache,+Valencia|Polideportivo,+46369+Alborache,+Valencia|39.393833,-0.767867&travelmode=walking"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-palette-pastel text-palette-espresso hover:bg-white font-extrabold text-sm text-center shadow-md transition-all active:scale-95 shrink-0"
+        >
+          Abrir Circuito en Google Maps ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 3: MAPA INTERACTIVO REAL (LEAFLET + CAPAS + GEOLOCALIZACIÓN) -->
+    <!-- =================================================================== -->
+    <section id="tab-mapa" class="tab-panel hidden space-y-6">
+      <div class="rounded-3xl bg-white dark:bg-palette-barkCard border border-palette-pastel/90 dark:border-palette-barkBorder p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-palette-sienna dark:text-palette-salmon">Cartografía Interactiva</p>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-palette-espresso dark:text-white">Mapa GPS de Alborache · Ruta 001</h2>
+            <p class="text-sm text-palette-espresso/75 dark:text-palette-pastel/80 mt-1">
+              Toca cualquier marcador numerado para abrir indicaciones directas en Google Maps o activa tu ubicación GPS.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="locateUserOnMap()"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-palette-terracotta hover:bg-palette-sienna text-white text-xs font-bold shadow-sm transition-all active:scale-95"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              Mi Ubicación GPS
+            </button>
+            <button
+              type="button"
+              onclick="fitRouteBounds()"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-palette-pastel/55 hover:bg-palette-pastel dark:bg-palette-bark dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel text-xs font-bold transition-all active:scale-95"
+            >
+              Centrar Ruta
+            </button>
+            <button
+              type="button"
+              onclick="navigateToTab('inicio', true)"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-palette-sienna/15 hover:bg-palette-sienna/25 dark:bg-palette-espresso text-palette-sienna dark:text-palette-pastel text-xs font-bold transition-all"
+            >
+              ← Inicio
+            </button>
+          </div>
+        </div>
+
+        <!-- Selector de Capas de Mapa -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-palette-espresso/70 dark:text-palette-pastel/75 mr-1">Capa del mapa:</span>
+          <button type="button" onclick="switchMapLayer('topo')" id="layer-btn-topo" class="map-layer-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-palette-sienna text-white transition-all">Topográfico (Senderos)</button>
+          <button type="button" onclick="switchMapLayer('osm')" id="layer-btn-osm" class="map-layer-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-palette-pastel/45 dark:bg-palette-bark text-palette-espresso dark:text-palette-pastel transition-all">Callejero Estándar</button>
+          <button type="button" onclick="switchMapLayer('sat')" id="layer-btn-sat" class="map-layer-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-palette-pastel/45 dark:bg-palette-bark text-palette-espresso dark:text-palette-pastel transition-all">Satélite Real</button>
+        </div>
+
+        <!-- Contenedor del Mapa Leaflet -->
+        <div class="relative rounded-3xl overflow-hidden border border-palette-pastel dark:border-palette-barkBorder shadow-inner bg-palette-blush dark:bg-palette-bark">
+          <div id="alborache-map" class="w-full h-[420px] sm:h-[520px] z-10"></div>
+          <!-- Fallback en caso de que el navegador bloquee tiles externos -->
+          <div id="map-fallback" class="hidden p-8 text-center space-y-4">
+            <p class="text-sm font-bold text-palette-espresso dark:text-palette-pastel">No se pudo cargar el mapa interactivo en este entorno, pero puedes navegar usando todos los enlaces directos a Google Maps:</p>
+            <a href="https://www.google.com/maps/dir/?api=1&origin=Calle+Parque+San+Jaime,+46369+Alborache,+Valencia&destination=Calle+Parque+San+Jaime,+46369+Alborache,+Valencia&waypoints=39.39975,-0.77378|Albergue+Actio,+Partida+Malenas,+46369+Alborache,+Valencia|Polideportivo,+46369+Alborache,+Valencia|39.393833,-0.767867&travelmode=walking" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-palette-sienna text-white font-bold text-sm">
+              Abrir Recorrido en Google Maps ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Selector rápido de waypoints debajo del mapa -->
+        <div class="space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-palette-sienna/80 dark:text-palette-salmon">Pulsa un hito para enfocarlo en el mapa:</p>
+          <div id="map-pills-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 4: SEÑALES SL-CV 31, ORIENTACIÓN Y CHECKLIST DE MOCHILA     -->
+    <!-- =================================================================== -->
+    <section id="tab-guia" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-palette-sienna dark:text-palette-salmon">Manual de Campo</p>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-palette-espresso dark:text-white">Cómo orientarte sin conocer Alborache</h2>
+        </div>
+        <button type="button" onclick="navigateToTab('inicio', true)" class="self-start sm:self-auto px-4 py-2.5 rounded-2xl bg-palette-pastel/55 hover:bg-palette-pastel dark:bg-palette-barkCard dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel text-xs font-bold transition-all">
+          ← Volver a Inicio
+        </button>
+      </div>
+
+      <!-- Leyenda visual de balizas SL-CV 31 (Blanco y Verde reales del sendero) -->
+      <div class="rounded-3xl bg-white dark:bg-palette-barkCard border border-palette-pastel/90 dark:border-palette-barkBorder p-6 shadow-sm space-y-5">
+        <div>
+          <h3 class="text-lg font-extrabold text-palette-espresso dark:text-white">Señalización del Sendero Local (SL-CV 31)</h3>
+          <p class="text-sm text-palette-espresso/75 dark:text-palette-pastel/80 mt-1">
+            En el tramo del Barranco del Conde hacia el Charco Azul y Albergue Actio busca estas marcas pintadas en piedras, troncos o postes de madera:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Continuidad -->
+          <div class="p-4 rounded-2xl bg-palette-blush/60 dark:bg-palette-bark/70 border border-palette-pastel/80 dark:border-palette-barkBorder flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-palette-espresso flex flex-col items-center justify-center gap-1.5 shrink-0 p-2 shadow-inner">
+              <span class="w-10 h-2.5 rounded-sm bg-white block"></span>
+              <span class="w-10 h-2.5 rounded-sm bg-emerald-500 block"></span>
+            </div>
+            <div>
+              <h4 class="text-sm font-extrabold text-palette-espresso dark:text-white">Continuidad</h4>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-pastel/80 mt-0.5">Dos líneas paralelas: vas por el camino correcto del SL-CV 31.</p>
+            </div>
+          </div>
+
+          <!-- Cambio de dirección -->
+          <div class="p-4 rounded-2xl bg-palette-blush/60 dark:bg-palette-bark/70 border border-palette-pastel/80 dark:border-palette-barkBorder flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-palette-espresso flex items-center justify-center shrink-0 p-2 shadow-inner">
+              <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+                <path d="M12 34V18H36" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M20 34V25H36" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-sm font-extrabold text-palette-espresso dark:text-white">Cambio de giro</h4>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-pastel/80 mt-0.5">Ángulo de 90°: indica giro brusco a derecha o izquierda en un cruce.</p>
+            </div>
+          </div>
+
+          <!-- Dirección equivocada -->
+          <div class="p-4 rounded-2xl bg-palette-blush/60 dark:bg-palette-bark/70 border border-palette-pastel/80 dark:border-palette-barkBorder flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-palette-espresso flex items-center justify-center shrink-0 p-2 shadow-inner">
+              <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+                <path d="M12 12L36 36" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" />
+                <path d="M36 12L12 36" stroke="#10b981" stroke-width="5.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-sm font-extrabold text-palette-espresso dark:text-white">Senda incorrecta</h4>
+              <p class="text-xs text-palette-espresso/75 dark:text-palette-pastel/80 mt-0.5">Aspa en X: no sigas por ese desvío, retoma el cruce anterior.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Consejos prácticos + Checklist interactivo de mochila -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Consejos para la ruta -->
+        <div class="rounded-3xl bg-white dark:bg-palette-barkCard border border-palette-pastel/90 dark:border-palette-barkBorder p-6 shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold text-palette-espresso dark:text-white">Consejos clave sobre el terreno</h3>
+          <ul class="space-y-3.5 text-sm text-palette-espresso/85 dark:text-[#F8DDDC]">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-palette-pastel/85 dark:bg-palette-sienna text-palette-espresso dark:text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span><strong>Senda estrecha en el barranco:</strong> Al bajar al Barranco del Conde hay tramos de tierra que Google Maps no dibuja al detalle. Si dudas en una bifurcación, abre nuestra pestaña <strong>Mapa GPS</strong> con la capa <strong>Topográfico</strong>.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-palette-pastel/85 dark:bg-palette-sienna text-palette-espresso dark:text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span><strong>Terreno húmedo en ribera:</strong> En el entorno del Charco Azul y el paseo junto al río hacia el Molino Galán las piedras y pasarelas pueden resbalar tras lluvias o rocío matinal (diciembre).</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-palette-pastel/85 dark:bg-palette-sienna text-palette-espresso dark:text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span><strong>Sin cobertura en zonas hondas:</strong> Guarda antes el mapa offline en Google Maps o descarga aquí el <strong>archivo .GPX</strong> antes de salir de casa.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-palette-pastel/85 dark:bg-palette-sienna text-palette-espresso dark:text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span><strong>Respeto al entorno natural:</strong> El paraje del río Buñol y los molinos es un ecosistema protegido. Lleva contigo cualquier residuo hasta los contenedores del Parque San Jaime.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Checklist interactivo de equipamiento -->
+        <div class="rounded-3xl bg-white dark:bg-palette-barkCard border border-palette-pastel/90 dark:border-palette-barkBorder p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-extrabold text-palette-espresso dark:text-white">Checklist de Mochila</h3>
+              <p class="text-xs text-palette-sienna/80 dark:text-palette-salmon">Marca lo que ya tienes preparado (se guarda automáticamente)</p>
+            </div>
+            <span id="gear-count" class="px-2.5 py-1 rounded-full bg-palette-pastel/80 dark:bg-palette-sienna text-palette-espresso dark:text-white font-mono text-xs font-bold">0/7</span>
+          </div>
+          <div id="gear-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 5: FICHA TÉCNICA, PERFIL, DIRECTORIO GOOGLE MAPS Y CRÉDITOS -->
+    <!-- =================================================================== -->
+    <section id="tab-ficha" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-palette-sienna dark:text-palette-salmon">Documentación Oficial</p>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-palette-espresso dark:text-white">Ficha Técnica, Enlaces y Créditos</h2>
+        </div>
+        <button type="button" onclick="navigateToTab('inicio', true)" class="self-start sm:self-auto px-4 py-2.5 rounded-2xl bg-palette-pastel/55 hover:bg-palette-pastel dark:bg-palette-barkCard dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel text-xs font-bold transition-all">
+          ← Volver a Inicio
+        </button>
+      </div>
+
+      <!-- Perfil altimétrico esquemático SVG -->
+      <div class="rounded-3xl bg-white dark:bg-palette-barkCard border border-palette-pastel/90 dark:border-palette-barkBorder p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-extrabold text-palette-espresso dark:text-white">Perfil de Elevación Estimado</h3>
+            <p class="text-xs text-palette-espresso/75 dark:text-palette-pastel/80">Cota media de Alborache: ~315 m · Descenso al barranco (~265 m) · Cota alta Actio (~355 m) · Ribera Molino Galán (~275 m)</p>
+          </div>
+          <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-palette-pastel/75 dark:bg-palette-espresso text-palette-espresso dark:text-palette-pastel">Desnivel aprox. +145 m</span>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <svg class="w-full min-w-[520px] h-48" viewBox="0 0 700 180" fill="none">
+            <defs>
+              <linearGradient id="elevFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#DD6450" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#FFD7D9" stop-opacity="0.04" />
+              </linearGradient>
+            </defs>
+            <!-- Líneas guía horizontales -->
+            <line x1="40" y1="30" x2="670" y2="30" stroke="currentColor" class="text-palette-pastel dark:text-palette-barkBorder" stroke-dasharray="4 4" />
+            <line x1="40" y1="80" x2="670" y2="80" stroke="currentColor" class="text-palette-pastel dark:text-palette-barkBorder" stroke-dasharray="4 4" />
+            <line x1="40" y1="130" x2="670" y2="130" stroke="currentColor" class="text-palette-pastel dark:text-palette-barkBorder" stroke-dasharray="4 4" />
+
+            <!-- Etiquetas de altura -->
+            <text x="8" y="34" class="fill-palette-sienna/70 dark:fill-palette-salmon/80 text-[10px] font-mono">360m</text>
+            <text x="8" y="84" class="fill-palette-sienna/70 dark:fill-palette-salmon/80 text-[10px] font-mono">310m</text>
+            <text x="8" y="134" class="fill-palette-sienna/70 dark:fill-palette-salmon/80 text-[10px] font-mono">260m</text>
+
+            <!-- Área de elevación -->
+            <path d="M50 75 C 100 85, 130 125, 175 125 C 225 125, 255 40, 310 38 C 370 36, 415 80, 465 82 C 510 84, 535 118, 575 116 C 615 114, 635 80, 660 75 L 660 145 L 50 145 Z" fill="url(#elevFill)" />
+            <!-- Línea de perfil -->
+            <path d="M50 75 C 100 85, 130 125, 175 125 C 225 125, 255 40, 310 38 C 370 36, 415 80, 465 82 C 510 84, 535 118, 575 116 C 615 114, 635 80, 660 75" stroke="#A74926" stroke-width="3.2" stroke-linecap="round" />
+
+            <!-- Puntos clave -->
+            <circle cx="50" cy="75" r="5" fill="#603218" stroke="#fff" stroke-width="2" />
+            <text x="50" y="165" text-anchor="middle" class="fill-palette-espresso dark:fill-palette-pastel text-[10px] font-bold">1. San Jaime</text>
+
+            <circle cx="175" cy="125" r="5" fill="#DD6450" stroke="#fff" stroke-width="2" />
+            <text x="175" y="165" text-anchor="middle" class="fill-palette-espresso dark:fill-palette-pastel text-[10px] font-bold">2. Charco Azul</text>
+
+            <circle cx="310" cy="38" r="5" fill="#A74926" stroke="#fff" stroke-width="2" />
+            <text x="310" y="165" text-anchor="middle" class="fill-palette-espresso dark:fill-palette-pastel text-[10px] font-bold">3. Actio</text>
+
+            <circle cx="465" cy="82" r="5" fill="#F99490" stroke="#603218" stroke-width="2" />
+            <text x="465" y="165" text-anchor="middle" class="fill-palette-espresso dark:fill-palette-pastel text-[10px] font-bold">4. Polidep.</text>
+
+            <circle cx="575" cy="116" r="5" fill="#DD6450" stroke="#fff" stroke-width="2" />
+            <text x="575" y="165" text-anchor="middle" class="fill-palette-espresso dark:fill-palette-pastel text-[10px] font-bold">5. Molino Galán</text>
+
+            <circle cx="660" cy="75" r="5" fill="#603218" stroke="#fff" stroke-width="2" />
+            <text x="652" y="165" text-anchor="middle" class="fill-palette-espresso dark:fill-palette-pastel text-[10px] font-bold">6. Fin</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Directorio maestro de todos los enlaces a Google Maps -->
+      <div class="rounded-3xl bg-white dark:bg-palette-barkCard border border-palette-pastel/90 dark:border-palette-barkBorder p-6 shadow-sm space-y-4">
+        <h3 class="text-lg font-extrabold text-palette-espresso dark:text-white">Directorio Directo de Google Maps (Todos los Puntos)</h3>
+        <p class="text-xs text-palette-sienna/80 dark:text-palette-salmon">Acceso rápido en un toque a cada ubicación exacta en Alborache (46369, Valencia).</p>
+        <div id="maps-directory-container" class="divide-y divide-palette-pastel/65 dark:divide-palette-barkBorder"></div>
+      </div>
+
+      <!-- Tarjeta Oficial de Créditos y Edición -->
+      <div class="rounded-3xl bg-gradient-to-br from-palette-espresso via-[#7D361C] to-palette-sienna text-white p-6 sm:p-8 border border-palette-terracotta/50 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full bg-palette-pastel/20 border border-palette-pastel/40 text-palette-pastel text-xs font-bold uppercase tracking-widest">Edición Digital Oficial</span>
+          <span class="font-mono text-xs text-palette-pastel/85">REF: ALB-RUTA-001</span>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black tracking-tight">Senderismo en Alborache- Ruta 001 by Rubén Sbarsky</h3>
+        <div class="p-4 rounded-2xl bg-black/20 border border-palette-pastel/25 backdrop-blur-md">
+          <p class="font-mono text-xs sm:text-sm font-bold text-palette-pastel tracking-wide leading-relaxed">
+            CRÉDITOS: RUBÉN SBARSKY.  FECHA 📆 : 11/12/2026. HORA 🕰: 09:45:32. VALENCIA
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-palette-pastel/90">
+          <span>Emergencias en montaña (Comunitat Valenciana): <strong class="text-white font-mono">112</strong></span>
+          <button type="button" onclick="copyText('CRÉDITOS: RUBÉN SBARSKY.  FECHA 📆 : 11/12/2026. HORA 🕰: 09:45:32. VALENCIA', 'Créditos copiados al portapapeles')" class="px-3.5 py-2 rounded-xl bg-palette-pastel text-palette-espresso hover:bg-white font-bold transition-colors">
+            Copiar créditos
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PIE DE PÁGINA GLOBAL SIEMPRE VISIBLE CON CRÉDITOS EXACTOS           -->
+    <!-- =================================================================== -->
+    <footer class="pt-6 border-t border-palette-pastel/90 dark:border-palette-barkBorder flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="space-y-1">
+        <p class="text-xs font-extrabold text-palette-espresso dark:text-white">Senderismo en Alborache- Ruta 001 by Rubén Sbarsky</p>
+        <p class="text-[11px] font-mono font-semibold text-palette-sienna dark:text-palette-salmon">
+          CRÉDITOS: RUBÉN SBARSKY.  FECHA 📆 : 11/12/2026. HORA 🕰: 09:45:32. VALENCIA
+        </p>
+      </div>
+      <button
+        type="button"
+        onclick="navigateToTab('inicio', true)"
+        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-palette-pastel/60 hover:bg-palette-sienna hover:text-white dark:bg-palette-barkCard dark:hover:bg-palette-terracotta text-palette-espresso dark:text-palette-pastel text-xs font-bold transition-all"
+      >
+        ↑ Volver a Inicio
+      </button>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA PARA MÓVILES                        -->
+  <!-- ===================================================================== -->
+  <nav aria-label="Navegación móvil inferior" class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-palette-bark/95 backdrop-blur-xl border-t border-palette-pastel dark:border-palette-barkBorder px-2 py-1.5 shadow-2xl">
+    <div class="grid grid-cols-5 gap-1">
+      <button data-tab-mobile="inicio" onclick="navigateToTab('inicio', true)" class="tab-nav-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+        Inicio
+      </button>
+      <button data-tab-mobile="ruta" onclick="navigateToTab('ruta', true)" class="tab-nav-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+        Ruta
+      </button>
+      <button data-tab-mobile="mapa" onclick="navigateToTab('mapa', true)" class="tab-nav-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+        Mapa
+      </button>
+      <button data-tab-mobile="guia" onclick="navigateToTab('guia', true)" class="tab-nav-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        Guía
+      </button>
+      <button data-tab-mobile="ficha" onclick="navigateToTab('ficha', true)" class="tab-nav-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+        Ficha
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFICACIÓN TOAST PERSONALIZADA (SIN ALERT NI CONFIRM)               -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-20 sm:bottom-6 right-4 left-4 sm:left-auto z-50 pointer-events-none flex flex-col items-end gap-2"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DE LA APLICACIÓN (DATOS, PESTAÑAS, MAPA, GPX, PROGRESO)        -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * DATOS MAESTROS DE LA RUTA EN ALBORACHE (FUENTE ÚNICA DE VERDAD)
+     * Todos los enlaces a Google Maps están verificados para Alborache (46369)
+     * =========================================================================
+     */
+    const ROUTE_WAYPOINTS = [
+      {
+        id: 'wp-1',
+        step: 1,
+        badge: 'Inicio · Parking',
+        timeRange: '00:00 – 00:10',
+        distance: 'Km 0,0',
+        title: 'Calle Parque San Jaime (Casco Urbano)',
+        subtitle: 'Punto de salida, aparcamiento cómodo y acceso al SL-CV 31',
+        lat: 39.3935,
+        lng: -0.7736,
+        coordsText: '39.39350, -0.77360',
+        description:
+          'Es el punto más práctico en el casco urbano de Alborache para dejar el coche con tranquilidad. Desde el entorno del Parque San Jaime encontrarás las primeras indicaciones hacia la salida del sendero local SL-CV 31.',
+        tip:
+          'Antes de empezar a caminar, comprueba que llevas agua y busca las marcas blancas y verdes del SL-CV 31 en dirección noroeste.',
+        mapsPlaceUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJJdre-mfjYA0RJ2iSre-tTvg',
+        mapsWalkUrl: 'https://www.google.com/maps/dir/?api=1&destination=Calle+Parque+San+Jaime,+46369+Alborache,+Valencia&travelmode=walking',
+        mapsDriveUrl: 'https://www.google.com/maps/dir/?api=1&destination=Calle+Parque+San+Jaime,+46369+Alborache,+Valencia&travelmode=driving',
+        color: '#603218'
+      },
+      {
+        id: 'wp-2',
+        step: 2,
+        badge: 'Barranco del Conde',
+        timeRange: '00:10 – 00:40',
+        distance: 'Km 1,3',
+        title: 'Charco Azul de Alborache',
+        subtitle: 'Descenso por senda SL-CV 31 hacia el manantial en el barranco',
+        lat: 39.39975,
+        lng: -0.77378,
+        coordsText: '39.39975, -0.77378',
+        description:
+          'Siguiendo las marcas blancas y verdes del SL-CV 31 hacia el noroeste bajarás al Barranco del Conde hasta el Charco Azul de Alborache, un rincón local rodeado de vegetación donde el agua brota bajo la roca.',
+        tip:
+          'ATENCIÓN: No busques "Charco Azul" sin coordenadas o el GPS te enviará a Chulilla (a 1h). Usa siempre nuestro enlace directo verificado.',
+        mapsPlaceUrl: 'https://www.google.com/maps/search/?api=1&query=39.39975,-0.77378',
+        mapsWalkUrl: 'https://www.google.com/maps/dir/?api=1&origin=Calle+Parque+San+Jaime,+46369+Alborache,+Valencia&destination=39.39975,-0.77378&travelmode=walking',
+        mapsExtraUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJq24LJ3zjYA0Rcwg6O6ZqrKI',
+        mapsExtraLabel: 'Ver Calle Barranco del Conde',
+        color: '#DD6450'
+      },
+      {
+        id: 'wp-3',
+        step: 3,
+        badge: 'Partida Malenas',
+        timeRange: '00:40 – 01:05',
+        distance: 'Km 2,3',
+        title: 'Entorno del Albergue Actio',
+        subtitle: 'Subida panorámica por el SL-CV 31 hacia la zona alta',
+        lat: 39.4014,
+        lng: -0.7782,
+        coordsText: '39.40140, -0.77820',
+        description:
+          'Desde el barranco ascenderás suavemente siguiendo el sendero hacia el entorno del Albergue Actio (Partida Malenas), rodeado de pinares y campos mediterráneos. Es un punto excelente para hacer una breve pausa e hidratarte.',
+        tip:
+          'Es el punto más elevado de este recorrido circular; a partir de aquí el camino se vuelve muy llevadero hacia el pueblo y la ribera.',
+        mapsPlaceUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJJ4FkWGLjYA0R5kKVhp9BWvM',
+        mapsWalkUrl: 'https://www.google.com/maps/dir/?api=1&origin=39.39975,-0.77378&destination=Albergue+Actio,+Partida+Malenas,+46369+Alborache,+Valencia&travelmode=walking',
+        color: '#A74926'
+      },
+      {
+        id: 'wp-4',
+        step: 4,
+        badge: 'Enlace Ribera',
+        timeRange: '01:05 – 01:25',
+        distance: 'Km 3,6',
+        title: 'Polideportivo / Antiguo Camino de Chiva',
+        subtitle: 'Conexión cómoda desde la parte alta hacia la ruta del río',
+        lat: 39.3958,
+        lng: -0.7712,
+        coordsText: '39.39580, -0.77120',
+        description:
+          'Retorna en dirección sureste hasta alcanzar la zona del Polideportivo Municipal de Alborache y el antiguo camino de Chiva. Este punto actúa como bisagra para bajar al paseo de ribera.',
+        tip:
+          'Si vas justo de tiempo, desde el Polideportivo puedes acortar directamente hacia Calle Parque San Jaime en menos de 5 minutos.',
+        mapsPlaceUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJP2sueGfjYA0RYPKlyHoM1Bs',
+        mapsWalkUrl: 'https://www.google.com/maps/dir/?api=1&origin=Albergue+Actio,+Partida+Malenas,+46369+Alborache,+Valencia&destination=Polideportivo,+C.+Proyecto+10,+2,+46369+Alborache,+Valencia&travelmode=walking',
+        color: '#C4553B'
+      },
+      {
+        id: 'wp-5',
+        step: 5,
+        badge: 'Tramo de Ribera',
+        timeRange: '01:25 – 01:45',
+        distance: 'Km 4,6',
+        title: 'Entorno del Molino Galán',
+        subtitle: 'Paseo frondoso junto al río Buñol, azudes y vegetación de ribera',
+        lat: 39.393833,
+        lng: -0.767867,
+        coordsText: '39.39383, -0.76787',
+        description:
+          'Enlaza con el sendero junto al río hacia el entorno del Molino Galán. Es uno de los tramos más fotogénicos y relajantes de Alborache, con chopos, rumor constante de agua y antiguo patrimonio hidráulico.',
+        tip:
+          'Disfruta del paseo llano y sombreado; en esta zona hay bancos y rincones ideales para fotos antes de emprender el regreso final.',
+        mapsPlaceUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJj0rgLEPjYA0Ra3L4HcqcJjM',
+        mapsWalkUrl: 'https://www.google.com/maps/dir/?api=1&origin=Polideportivo,+C.+Proyecto+10,+2,+46369+Alborache,+Valencia&destination=39.393833,-0.767867&travelmode=walking',
+        color: '#843B1F'
+      },
+      {
+        id: 'wp-6',
+        step: 6,
+        badge: 'Meta · Fin Circular',
+        timeRange: '01:45 – 02:00',
+        distance: 'Km 5,4',
+        title: 'Regreso a Calle Parque San Jaime',
+        subtitle: 'Cierre del recorrido circular completando las 2 horas',
+        lat: 39.3935,
+        lng: -0.7736,
+        coordsText: '39.39350, -0.77360',
+        description:
+          'Desde el entorno del Molino Galán retoma el camino de subida suave hacia el casco urbano de Alborache hasta llegar de nuevo a Calle Parque San Jaime donde dejaste tu vehículo.',
+        tip:
+          '¡Enhorabuena! Has completado la Ruta 001 en Alborache. Puedes aprovechar para tomar un café o almuerzo típico en el pueblo.',
+        mapsPlaceUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJJdre-mfjYA0RJ2iSre-tTvg',
+        mapsWalkUrl: 'https://www.google.com/maps/dir/?api=1&origin=39.393833,-0.767867&destination=Calle+Parque+San+Jaime,+46369+Alborache,+Valencia&travelmode=walking',
+        color: '#603218'
+      }
+    ];
+
+    /**
+     * Lista de equipamiento recomendado para la mochila
+     */
+    const GEAR_ITEMS = [
+      { id: 'g-1', label: 'Zapatillas de trekking o trail con buen agarre (senda de tierra)' },
+      { id: 'g-2', label: 'Agua fresca (mínimo 1 litro por persona)' },
+      { id: 'g-3', label: 'Móvil cargado al 100% + batería externa (powerbank)' },
+      { id: 'g-4', label: 'Track .GPX descargado o mapa offline de Alborache' },
+      { id: 'g-5', label: 'Ropa por capas / cortavientos ligero (fresco en barranco y ribera)' },
+      { id: 'g-6', label: 'Gorra, gafas de sol y protección solar' },
+      { id: 'g-7', label: 'Frutos secos o barrita energética para la parada en Actio' }
+    ];
+
+    const STORAGE_KEYS = {
+      completedSteps: 'alborache_ruta001_steps_v1',
+      checkedGear: 'alborache_ruta001_gear_v1',
+      theme: 'alborache_ruta001_theme_v1'
+    };
+
+    const state = {
+      activeTab: 'inicio',
+      completedSteps: [],
+      checkedGear: []
+    };
+
+    let leafletMap = null;
+    let mapTileLayers = {};
+    let currentLayerKey = 'topo';
+    let mapMarkers = [];
+    let userLocationMarker = null;
+
+    /**
+     * Carga estado persistente de localStorage con manejo seguro de errores
+     */
+    function loadSavedState() {
+      try {
+        const savedSteps = JSON.parse(localStorage.getItem(STORAGE_KEYS.completedSteps) || '[]');
+        const savedGear = JSON.parse(localStorage.getItem(STORAGE_KEYS.checkedGear) || '[]');
+        if (Array.isArray(savedSteps)) state.completedSteps = savedSteps;
+        if (Array.isArray(savedGear)) state.checkedGear = savedGear;
+      } catch (e) {
+        state.completedSteps = [];
+        state.checkedGear = [];
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.completedSteps, JSON.stringify(state.completedSteps));
+        localStorage.setItem(STORAGE_KEYS.checkedGear, JSON.stringify(state.checkedGear));
+      } catch (e) {
+        // Ignorar errores en modos privados restrictivos
+      }
+    }
+
+    /**
+     * Muestra notificación elegante tipo Toast (sin alert())
+     */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      const bgClass =
+        type === 'error'
+          ? 'bg-palette-terracotta text-white'
+          : type === 'info'
+          ? 'bg-palette-espresso text-palette-pastel'
+          : 'bg-palette-sienna text-white';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold transform transition-all duration-300 translate-y-2 opacity-0 ${bgClass}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /**
+     * Copia texto al portapapeles compatible con iFrames
+     */
+    function copyText(text, successMsg) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(successMsg || 'Copiado al portapapeles');
+      } catch (e) {
+        showToast('No se pudo copiar automáticamente', 'error');
+      }
+    }
+
+    /**
+     * Gestión de Modo Claro / Oscuro
+     */
+    function initTheme() {
+      let prefersDark = false;
+      try {
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+        if (savedTheme === 'dark') prefersDark = true;
+        else if (savedTheme === 'light') prefersDark = false;
+        else prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      } catch (e) {
+        prefersDark = false;
+      }
+
+      const htmlEl = document.documentElement;
+      const sunIcon = document.getElementById('icon-sun');
+      const moonIcon = document.getElementById('icon-moon');
+
+      if (prefersDark) {
+        htmlEl.classList.add('dark');
+        if (sunIcon) sunIcon.classList.remove('hidden');
+        if (moonIcon) moonIcon.classList.add('hidden');
+      } else {
+        htmlEl.classList.remove('dark');
+        if (sunIcon) sunIcon.classList.add('hidden');
+        if (moonIcon) moonIcon.classList.remove('hidden');
+      }
+    }
+
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      const sunIcon = document.getElementById('icon-sun');
+      const moonIcon = document.getElementById('icon-moon');
+
+      if (isDark) {
+        if (sunIcon) sunIcon.classList.remove('hidden');
+        if (moonIcon) moonIcon.classList.add('hidden');
+      } else {
+        if (sunIcon) sunIcon.classList.add('hidden');
+        if (moonIcon) moonIcon.classList.remove('hidden');
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    /**
+     * Control del Menú Sándwich Deslizable
+     */
+    function openDrawer() {
+      const drawer = document.getElementById('sandwich-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const btnOpen = document.getElementById('btn-open-drawer');
+      if (!drawer || !backdrop) return;
+
+      backdrop.classList.remove('hidden');
+      setTimeout(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('-translate-x-full');
+      }, 10);
+
+      if (btnOpen) btnOpen.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      const drawer = document.getElementById('sandwich-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const btnOpen = document.getElementById('btn-open-drawer');
+      if (!drawer || !backdrop) return;
+
+      backdrop.classList.add('opacity-0');
+      drawer.classList.add('-translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+
+      if (btnOpen) btnOpen.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * Navegación entre pestañas + retorno inmediato a Inicio
+     */
+    function navigateToTab(tabName, scrollToTop = false) {
+      state.activeTab = tabName;
+
+      // Mostrar/ocultar paneles
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.add('hidden');
+      });
+      const targetPanel = document.getElementById(`tab-${tabName}`);
+      if (targetPanel) {
+        targetPanel.classList.remove('hidden');
+      }
+
+      // Actualizar botones de escritorio / tablet
+      document.querySelectorAll('.tab-nav-desktop').forEach((btn) => {
+        const isTarget = btn.getAttribute('data-tab-btn') === tabName;
+        if (isTarget) {
+          btn.className = 'tab-nav-desktop px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-palette-sienna text-palette-sienna dark:text-white shadow-sm transition-all whitespace-nowrap';
+        } else {
+          btn.className = 'tab-nav-desktop px-3.5 py-2 rounded-xl text-xs font-semibold text-palette-espresso/75 dark:text-palette-pastel/75 hover:text-palette-sienna dark:hover:text-white transition-all whitespace-nowrap';
+        }
+      });
+
+      // Actualizar botones de barra móvil inferior
+      document.querySelectorAll('.tab-nav-mobile').forEach((btn) => {
+        const isTarget = btn.getAttribute('data-tab-mobile') === tabName;
+        if (isTarget) {
+          btn.classList.add('text-palette-sienna', 'dark:text-palette-pastel', 'bg-palette-pastel/60', 'dark:bg-palette-sienna/45');
+          btn.classList.remove('text-palette-espresso/60', 'dark:text-palette-pastel/60');
+        } else {
+          btn.classList.remove('text-palette-sienna', 'dark:text-palette-pastel', 'bg-palette-pastel/60', 'dark:bg-palette-sienna/45');
+          btn.classList.add('text-palette-espresso/60', 'dark:text-palette-pastel/60');
+        }
+      });
+
+      // Actualizar enlaces del menú sándwich
+      document.querySelectorAll('.drawer-link').forEach((btn) => {
+        const isTarget = btn.getAttribute('data-drawer-btn') === tabName;
+        if (isTarget) {
+          btn.classList.add('bg-palette-pastel/55', 'dark:bg-palette-espresso/70', 'text-palette-espresso', 'dark:text-white', 'ring-1', 'ring-palette-salmon/70', 'dark:ring-palette-terracotta/70');
+          btn.classList.remove('text-palette-espresso/85', 'dark:text-palette-pastel/90', 'hover:bg-palette-pastel/30', 'dark:hover:bg-palette-bark');
+        } else {
+          btn.classList.remove('bg-palette-pastel/55', 'dark:bg-palette-espresso/70', 'text-palette-espresso', 'dark:text-white', 'ring-1', 'ring-palette-salmon/70', 'dark:ring-palette-terracotta/70');
+          btn.classList.add('text-palette-espresso/85', 'dark:text-palette-pastel/90', 'hover:bg-palette-pastel/30', 'dark:hover:bg-palette-bark');
+        }
+      });
+
+      // Inicializar o redimensionar mapa Leaflet cuando se entra en la pestaña Mapa
+      if (tabName === 'mapa') {
+        setTimeout(() => {
+          if (!leafletMap) {
+            initLeafletMap();
+          } else {
+            leafletMap.invalidateSize();
+          }
+        }, 80);
+      }
+
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /**
+     * Renderizado de pasos interactivos y seguimiento de progreso
+     */
+    function toggleStepCompleted(stepId) {
+      const idx = state.completedSteps.indexOf(stepId);
+      if (idx > -1) {
+        state.completedSteps.splice(idx, 1);
+      } else {
+        state.completedSteps.push(stepId);
+        showToast('¡Hito completado! Sigue así.');
+      }
+      saveState();
+      renderSteps();
+      updateProgressUI();
+    }
+
+    function resetRouteProgress() {
+      state.completedSteps = [];
+      saveState();
+      renderSteps();
+      updateProgressUI();
+      showToast('Progreso de la ruta reiniciado', 'info');
+    }
+
+    function updateProgressUI() {
+      const total = ROUTE_WAYPOINTS.length;
+      const done = state.completedSteps.length;
+      const pct = Math.round((done / total) * 100);
+
+      const bar = document.getElementById('route-progress-bar');
+      const label = document.getElementById('route-progress-label');
+      const drawerBar = document.getElementById('drawer-progress-bar');
+      const drawerText = document.getElementById('drawer-progress-text');
+
+      if (bar) bar.style.width = `${pct}%`;
+      if (label) label.textContent = `${pct}% completado (${done} de ${total})`;
+      if (drawerBar) drawerBar.style.width = `${pct}%`;
+      if (drawerText) drawerText.textContent = `${done}/${total} hitos`;
+    }
+
+    function renderSteps() {
+      const container = document.getElementById('steps-container');
+      if (!container) return;
+
+      container.innerHTML = ROUTE_WAYPOINTS.map((wp, index) => {
+        const isDone = state.completedSteps.includes(wp.id);
+        return `
+          <article class="rounded-3xl bg-white dark:bg-palette-barkCard border ${isDone ? 'border-palette-terracotta dark:border-palette-salmon ring-1 ring-palette-terracotta/30' : 'border-palette-pastel/90 dark:border-palette-barkBorder'} p-5 sm:p-6 shadow-sm transition-all">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
+              
+              <!-- Columna izquierda: número, checkbox y texto -->
+              <div class="flex items-start gap-4 flex-1">
+                <button
+                  type="button"
+                  onclick="toggleStepCompleted('${wp.id}')"
+                  aria-label="Marcar paso ${wp.step} como completado"
+                  class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-base shrink-0 transition-all active:scale-95 ${isDone ? 'bg-palette-sienna text-white shadow-md shadow-palette-sienna/25' : 'bg-palette-pastel/50 hover:bg-palette-pastel dark:bg-palette-bark dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel border border-palette-pastel dark:border-palette-barkBorder'}"
+                >
+                  ${
+                    isDone
+                      ? '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>'
+                      : `0${wp.step}`
+                  }
+                </button>
+
+                <div class="space-y-2 flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-palette-pastel/65 dark:bg-palette-bark text-palette-espresso dark:text-palette-pastel">${wp.badge}</span>
+                    <span class="font-mono text-[11px] font-semibold text-palette-sienna dark:text-palette-salmon">${wp.timeRange} · ${wp.distance}</span>
+                    ${isDone ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-palette-terracotta text-white">Completado</span>' : ''}
+                  </div>
+
+                  <h3 class="text-lg sm:text-xl font-extrabold text-palette-espresso dark:text-white leading-snug ${isDone ? 'line-through decoration-palette-terracotta/70 opacity-80' : ''}">
+                    ${wp.title}
+                  </h3>
+                  <p class="text-xs font-semibold text-palette-sienna/80 dark:text-palette-salmon">${wp.subtitle}</p>
+                  <p class="text-sm text-palette-espresso/85 dark:text-[#F8DDDC] leading-relaxed pt-1">${wp.description}</p>
+
+                  <!-- Consejo de campo -->
+                  <div class="mt-3 p-3.5 rounded-2xl bg-palette-pastel/40 dark:bg-palette-espresso/45 border border-palette-salmon/50 dark:border-palette-terracotta/60 text-xs text-palette-espresso dark:text-palette-pastel leading-relaxed">
+                    <strong class="font-extrabold text-palette-sienna dark:text-palette-salmon">Consejo de orientación:</strong> ${wp.tip}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Columna derecha: Botones Google Maps + GPS -->
+              <div class="flex flex-col gap-2 lg:w-64 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-palette-pastel/60 dark:border-palette-barkBorder">
+                <a
+                  href="${wp.mapsWalkUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-palette-sienna hover:bg-palette-espresso text-white font-bold text-xs shadow-sm shadow-palette-sienna/20 transition-all active:scale-95"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                  Navegar a pie (Google Maps) ↗
+                </a>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <a
+                    href="${wp.mapsPlaceUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl bg-palette-pastel/55 hover:bg-palette-pastel dark:bg-palette-bark dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel font-bold text-[11px] transition-colors"
+                  >
+                    Ver Pin Maps ↗
+                  </a>
+                  <button
+                    type="button"
+                    onclick="focusWaypointOnMap(${index})"
+                    class="inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl bg-palette-terracotta/15 hover:bg-palette-terracotta/25 dark:bg-palette-terracotta/30 dark:hover:bg-palette-terracotta/45 text-palette-sienna dark:text-palette-pastel font-bold text-[11px] transition-colors"
+                  >
+                    Ver en Mapa
+                  </button>
+                </div>
+
+                ${
+                  wp.mapsDriveUrl
+                    ? `<a href="${wp.mapsDriveUrl}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-palette-espresso hover:bg-palette-sienna text-white font-bold text-[11px] transition-colors">Cómo llegar en coche ↗</a>`
+                    : ''
+                }
+
+                ${
+                  wp.mapsExtraUrl
+                    ? `<a href="${wp.mapsExtraUrl}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-palette-pastel/45 hover:bg-palette-pastel dark:bg-palette-bark text-palette-espresso dark:text-palette-pastel font-bold text-[11px] transition-colors">${wp.mapsExtraLabel} ↗</a>`
+                    : ''
+                }
+
+                <button
+                  type="button"
+                  onclick="copyText('${wp.coordsText}', 'Coordenadas GPS copiadas: ${wp.coordsText}')"
+                  class="w-full inline-flex items-center justify-between px-3 py-2 rounded-xl border border-dashed border-palette-salmon dark:border-palette-barkBorder text-palette-sienna/80 dark:text-palette-salmon hover:text-palette-espresso dark:hover:text-palette-pastel font-mono text-[10px] transition-colors"
+                  title="Copiar coordenadas GPS"
+                >
+                  <span>GPS: ${wp.coordsText}</span>
+                  <span class="font-sans font-bold">Copiar</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Checklist de mochila
+     */
+    function toggleGearItem(gearId) {
+      const idx = state.checkedGear.indexOf(gearId);
+      if (idx > -1) state.checkedGear.splice(idx, 1);
+      else state.checkedGear.push(gearId);
+      saveState();
+      renderGear();
+    }
+
+    function renderGear() {
+      const container = document.getElementById('gear-list');
+      const countBadge = document.getElementById('gear-count');
+      if (!container) return;
+
+      if (countBadge) {
+        countBadge.textContent = `${state.checkedGear.length}/${GEAR_ITEMS.length}`;
+      }
+
+      container.innerHTML = GEAR_ITEMS.map((item) => {
+        const checked = state.checkedGear.includes(item.id);
+        return `
+          <button
+            type="button"
+            onclick="toggleGearItem('${item.id}')"
+            class="w-full flex items-center gap-3 p-3 rounded-2xl border text-left transition-all ${
+              checked
+                ? 'bg-palette-pastel/55 dark:bg-palette-espresso/60 border-palette-terracotta/70 dark:border-palette-terracotta text-palette-espresso dark:text-palette-pastel'
+                : 'bg-palette-blush/50 dark:bg-palette-bark/60 border-palette-pastel/80 dark:border-palette-barkBorder text-palette-espresso/85 dark:text-[#F8DDDC] hover:bg-palette-pastel/40 dark:hover:bg-palette-espresso/40'
+            }"
+          >
+            <span class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${
+              checked ? 'bg-palette-sienna border-palette-sienna text-white' : 'border-palette-salmon dark:border-palette-barkBorder bg-white dark:bg-palette-barkCard'
+            }">
+              ${checked ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>' : ''}
+            </span>
+            <span class="text-xs sm:text-sm font-medium ${checked ? 'line-through opacity-75' : ''}">${item.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Directorio de Google Maps en Ficha y Pills del Mapa
+     */
+    function renderMapsDirectory() {
+      const container = document.getElementById('maps-directory-container');
+      if (!container) return;
+
+      container.innerHTML = ROUTE_WAYPOINTS.map((wp) => `
+        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-extrabold text-palette-espresso dark:text-white">${wp.step}. ${wp.title}</p>
+            <p class="text-xs font-mono text-palette-sienna/80 dark:text-palette-salmon">GPS: ${wp.coordsText} · ${wp.badge}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="${wp.mapsPlaceUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-palette-pastel/55 hover:bg-palette-pastel dark:bg-palette-bark dark:hover:bg-palette-espresso text-palette-espresso dark:text-palette-pastel text-xs font-bold transition-colors">
+              Ubicación ↗
+            </a>
+            <a href="${wp.mapsWalkUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-palette-sienna hover:bg-palette-espresso text-white text-xs font-bold transition-colors">
+              Cómo llegar a pie ↗
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMapPills() {
+      const container = document.getElementById('map-pills-container');
+      if (!container) return;
+
+      container.innerHTML = ROUTE_WAYPOINTS.map((wp, index) => `
+        <button
+          type="button"
+          onclick="focusWaypointOnMap(${index})"
+          class="flex items-center gap-3 p-3 rounded-2xl bg-palette-blush/55 hover:bg-palette-pastel/60 dark:bg-palette-bark/70 dark:hover:bg-palette-espresso/60 border border-palette-pastel/85 dark:border-palette-barkBorder text-left transition-all active:scale-[0.98]"
+        >
+          <span class="w-8 h-8 rounded-xl text-white font-black text-xs flex items-center justify-center shrink-0 shadow-sm" style="background-color: ${wp.color}">
+            ${wp.step}
+          </span>
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-palette-espresso dark:text-white truncate">${wp.title}</p>
+            <p class="text-[10px] font-mono text-palette-sienna/80 dark:text-palette-salmon">${wp.timeRange} · ${wp.distance}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    /**
+     * Inicialización y control del Mapa Interactivo Leaflet
+     */
+    function initLeafletMap() {
+      if (typeof L === 'undefined') {
+        const fb = document.getElementById('map-fallback');
+        const mapDiv = document.getElementById('alborache-map');
+        if (mapDiv) mapDiv.classList.add('hidden');
+        if (fb) fb.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        leafletMap = L.map('alborache-map', {
+          zoomControl: true,
+          scrollWheelZoom: false
+        }).setView([39.3972, -0.7728], 15);
+
+        mapTileLayers = {
+          topo: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+            maxZoom: 17,
+            attribution: '&copy; OpenStreetMap, SRTM | OpenTopoMap'
+          }),
+          osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+          }),
+          sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 18,
+            attribution: '&copy; Esri World Imagery'
+          })
+        };
+
+        mapTileLayers.topo.addTo(leafletMap);
+
+        // Dibujar polilínea del recorrido circular
+        const routeCoords = ROUTE_WAYPOINTS.map((wp) => [wp.lat, wp.lng]);
+        L.polyline(routeCoords, {
+          color: '#DD6450',
+          weight: 4.5,
+          opacity: 0.95,
+          dashArray: '8, 8',
+          lineJoin: 'round'
+        }).addTo(leafletMap);
+
+        // Añadir marcadores numerados interactivos
+        mapMarkers = ROUTE_WAYPOINTS.slice(0, 5).map((wp) => {
+          const icon = L.divIcon({
+            className: 'custom-trail-pin',
+            html: `<div style="background:${wp.color};color:#fff;width:32px;height:32px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;border:3px solid #FFD7D9;box-shadow:0 6px 16px rgba(96,50,24,0.35);font-family:Inter,sans-serif;">${wp.step}</div>`,
+            iconSize: [32, 32],
+            iconAnchor: [16, 16],
+            popupAnchor: [0, -18]
+          });
+
+          const popupHtml = `
+            <div style="font-family:Inter,sans-serif;min-width:210px;padding:2px;">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:${wp.color};margin-bottom:2px;">Paso ${wp.step} · ${wp.badge}</div>
+              <div style="font-size:14px;font-weight:800;color:#603218;margin-bottom:4px;">${wp.title}</div>
+              <div style="font-size:11px;color:#7C462A;margin-bottom:10px;line-height:1.4;">${wp.subtitle}</div>
+              <a href="${wp.mapsWalkUrl}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#A74926;color:#fff;font-weight:700;font-size:11px;padding:8px 10px;border-radius:10px;text-decoration:none;">
+                Navegar en Google Maps ↗
+              </a>
+            </div>
+          `;
+
+          return L.marker([wp.lat, wp.lng], { icon }).addTo(leafletMap).bindPopup(popupHtml);
+        });
+
+        fitRouteBounds();
+      } catch (err) {
+        const fb = document.getElementById('map-fallback');
+        if (fb) fb.classList.remove('hidden');
+      }
+    }
+
+    function switchMapLayer(layerKey) {
+      if (!leafletMap || !mapTileLayers[layerKey]) return;
+      Object.values(mapTileLayers).forEach((layer) => leafletMap.removeLayer(layer));
+      mapTileLayers[layerKey].addTo(leafletMap);
+      currentLayerKey = layerKey;
+
+      ['topo', 'osm', 'sat'].forEach((k) => {
+        const btn = document.getElementById(`layer-btn-${k}`);
+        if (!btn) return;
+        if (k === layerKey) {
+          btn.className = 'map-layer-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-palette-sienna text-white transition-all';
+        } else {
+          btn.className = 'map-layer-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-palette-pastel/45 dark:bg-palette-bark text-palette-espresso dark:text-palette-pastel transition-all';
+        }
+      });
+    }
+
+    function fitRouteBounds() {
+      if (!leafletMap) return;
+      const bounds = L.latLngBounds(ROUTE_WAYPOINTS.map((wp) => [wp.lat, wp.lng]));
+      leafletMap.fitBounds(bounds, { padding: [36, 36] });
+    }
+
+    function focusWaypointOnMap(index) {
+      navigateToTab('mapa', true);
+      const wp = ROUTE_WAYPOINTS[index];
+      if (!wp) return;
+
+      setTimeout(() => {
+        if (leafletMap) {
+          leafletMap.invalidateSize();
+          leafletMap.setView([wp.lat, wp.lng], 17, { animate: true });
+          const markerIdx = index === 5 ? 0 : index;
+          if (mapMarkers[markerIdx]) {
+            mapMarkers[markerIdx].openPopup();
+          }
+        }
+      }, 160);
+    }
+
+    function locateUserOnMap() {
+      if (!navigator.geolocation) {
+        showToast('Tu navegador no soporta geolocalización GPS', 'error');
+        return;
+      }
+
+      showToast('Buscando tu señal GPS...', 'info');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          if (leafletMap) {
+            if (userLocationMarker) {
+              leafletMap.removeLayer(userLocationMarker);
+            }
+            userLocationMarker = L.circleMarker([latitude, longitude], {
+              radius: 9,
+              fillColor: '#DD6450',
+              color: '#FFD7D9',
+              weight: 3,
+              fillOpacity: 1
+            })
+              .addTo(leafletMap)
+              .bindPopup('<strong>Tu ubicación actual</strong>')
+              .openPopup();
+
+            leafletMap.setView([latitude, longitude], 16, { animate: true });
+            showToast('Ubicación GPS actualizada en el mapa');
+          }
+        },
+        () => {
+          showToast('Activa el permiso de ubicación en tu móvil para verte en el mapa', 'error');
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    /**
+     * Generador y descarga instantánea de archivo GPS (.GPX)
+     */
+    function downloadGPX() {
+      const wptXml = ROUTE_WAYPOINTS.slice(0, 5)
+        .map(
+          (wp) => `  <wpt lat="${wp.lat}" lon="${wp.lng}">
+    <name>${wp.step}. ${wp.title}</name>
+    <desc>${wp.subtitle}</desc>
+  </wpt>`
+        )
+        .join('\n');
+
+      const trkptXml = ROUTE_WAYPOINTS.map(
+        (wp) => `      <trkpt lat="${wp.lat}" lon="${wp.lng}"></trkpt>`
+      ).join('\n');
+
+      const gpxContent = `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Senderismo en Alborache- Ruta 001 by Rubén Sbarsky" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Senderismo en Alborache- Ruta 001 by Rubén Sbarsky</name>
+    <desc>CRÉDITOS: RUBÉN SBARSKY. FECHA: 11/12/2026. HORA: 09:45:32. VALENCIA</desc>
+  </metadata>
+${wptXml}
+  <trk>
+    <name>Ruta 001 Alborache SL-CV 31 Circular</name>
+    <trkseg>
+${trkptXml}
+    </trkseg>
+  </trk>
+</gpx>`;
+
+      const blob = new Blob([gpxContent], { type: 'application/gpx+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Senderismo-Alborache-Ruta-001-Ruben-Sbarsky.gpx';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('Track .GPX descargado correctamente');
+    }
+
+    /**
+     * Inicialización al cargar el DOM
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadSavedState();
+      renderSteps();
+      renderGear();
+      renderMapsDirectory();
+      renderMapPills();
+      updateProgressUI();
+
+      const btnOpenDrawer = document.getElementById('btn-open-drawer');
+      if (btnOpenDrawer) {
+        btnOpenDrawer.addEventListener('click', openDrawer);
+      }
+
+      const btnTheme = document.getElementById('btn-theme-toggle');
+      if (btnTheme) {
+        btnTheme.addEventListener('click', toggleTheme);
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+        }
+      });
+
+      navigateToTab('inicio', false);
+    });
+  </script>
+</body>
+</html>
