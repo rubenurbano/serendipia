@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b19">
+<meta name="description" content="Guía móvil premium para recorrer la ruta urbana oficial de Alborache.">
+<title>Conoce Alborache · Ruta urbana by Rubén Sbarsky</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1715;--surface:#15231f;--surface2:#1c3029;--surface3:#263c33;--ink:#f4f4eb;--muted:#aabbb0;--lime:#d9f36b;--line:#31483e;--gold:#e7c98a;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#496b4d55,transparent 36%),var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}.app{max-width:860px;margin:auto;padding:0 17px calc(105px + env(safe-area-inset-bottom))}
+.topbar{height:66px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:#0d1715eF;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12;margin:0 -17px;padding:0 17px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.03em}.brandmark{width:34px;height:34px;border-radius:11px;background:var(--lime);color:#15221b;display:grid;place-items:center;font-size:18px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.16em;font-weight:750;margin-top:-3px}
+.top-actions{display:flex;gap:8px}.iconbtn{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);display:grid;place-items:center;font-size:20px;text-decoration:none;cursor:pointer}.iconbtn:active,.tab:active,.btn:active{transform:scale(.97)}
+.hero{margin:20px 0 15px;padding:28px 23px 24px;border:1px solid #71847755;border-radius:27px;background:radial-gradient(circle at 95% 0%,#b1ce6950,transparent 35%),linear-gradient(145deg,#29483b,#172620 72%);box-shadow:var(--shadow);overflow:hidden;position:relative}
+.eyebrow{font-size:.68rem;letter-spacing:.17em;font-weight:850;color:var(--lime);text-transform:uppercase}.hero h1{font-size:clamp(2.15rem,9vw,3.8rem);line-height:.99;letter-spacing:-.065em;margin:15px 0 14px;max-width:620px}.hero h1 span{color:var(--lime)}.hero p{color:#d0ddd3;max-width:560px;margin:0;font-size:.94rem}.signature{margin-top:13px;color:#c3d4c8;font-size:.8rem;font-weight:650}.hero-cta{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 15px;border-radius:13px;border:1px solid #71847788;background:#ffffff0b;color:var(--ink);font-weight:780;font-size:.82rem;text-decoration:none;cursor:pointer;min-height:44px}.btn.primary{background:var(--lime);border-color:var(--lime);color:#17231b}.btn.subtle{background:#ffffff08}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0 22px}.metric{padding:13px 11px;border:1px solid var(--line);background:linear-gradient(145deg,var(--surface),#14211d);border-radius:16px}.metric b{display:block;color:var(--lime);font-size:1.04rem;letter-spacing:-.03em}.metric span{display:block;color:var(--muted);font-size:.67rem;line-height:1.35;margin-top:3px}
+.panel{display:none;animation:fade .22s ease}.panel.active{display:block}@keyframes fade{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+.section-head{margin:24px 2px 13px}.kicker{color:var(--lime);font-size:.67rem;letter-spacing:.15em;font-weight:850;text-transform:uppercase}.section-head h2{font-size:1.55rem;letter-spacing:-.045em;margin:4px 0}.section-head p{margin:0;color:var(--muted);font-size:.85rem}
+.progress{background:var(--surface);border:1px solid var(--line);padding:15px;border-radius:17px;margin:14px 0 15px}.progline{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.78rem;margin-bottom:9px}.progline b{color:var(--lime)}.track{height:7px;border-radius:20px;background:#35483e;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#a8d44d,var(--lime));transition:width .25s}
+.stop{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;background:linear-gradient(145deg,var(--surface),#14211d);border:1px solid var(--line);border-radius:19px;padding:16px 14px;margin:11px 0;transition:border-color .2s,background .2s}.stop.done{border-color:#9bbf66;background:#1c3027}.n{width:36px;height:36px;border-radius:12px;background:var(--surface3);display:grid;place-items:center;color:var(--lime);font-weight:900;font-size:.78rem}.done .n{background:var(--lime);color:#17231b}.type{font-size:.65rem;color:var(--gold);font-weight:850;letter-spacing:.1em;text-transform:uppercase}.stop h3{margin:4px 0 6px;font-size:1.02rem;line-height:1.25;letter-spacing:-.02em}.stop p{margin:0;color:#b8c8bd;font-size:.84rem}.links{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.links a{font-size:.72rem;color:var(--lime);border:1px solid #62765d;border-radius:10px;padding:7px 9px;text-decoration:none;background:#d9f36b08}.check{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:.75rem;margin-top:13px}.check input{width:18px;height:18px;accent-color:var(--lime)}
+.callout{border:1px solid #786c4d;background:#302d22;color:#e8dcb9;padding:15px;border-radius:16px;font-size:.82rem;margin:18px 0}.toolcard{background:linear-gradient(145deg,var(--surface),#14211d);border:1px solid var(--line);padding:17px;border-radius:18px;margin:11px 0}.toolcard h3{margin:0 0 5px;font-size:1rem}.toolcard p{color:var(--muted);font-size:.82rem;margin:0}.toolcard .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.status{display:block;margin-top:9px;color:var(--lime);font-size:.8rem}
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.feature{padding:16px;border:1px solid var(--line);border-radius:17px;background:var(--surface);text-align:left;cursor:pointer;color:var(--ink)}.feature .glyph{font-size:1.35rem}.feature b{display:block;margin:7px 0 2px;font-size:.88rem}.feature span{display:block;color:var(--muted);font-size:.74rem;line-height:1.4}
+.about-card{border:1px solid var(--line);background:var(--surface);padding:18px;border-radius:18px;margin:12px 0}.about-card h3{margin:0 0 7px}.about-card p{color:var(--muted);font-size:.84rem;margin:0}
+.footer{border-top:1px solid var(--line);margin-top:26px;padding:19px 2px;color:var(--muted);font-size:.75rem;line-height:1.9}.footer strong{color:var(--lime)}
+.bottomnav{position:fixed;z-index:25;bottom:0;left:0;right:0;padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#0d1715ed;backdrop-filter:blur(18px);border-top:1px solid var(--line)}.tab{border:0;background:transparent;color:var(--muted);border-radius:13px;min-height:51px;font:inherit;font-size:.68rem;font-weight:750;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}.tab .ico{font-size:1.1rem;line-height:1.2}.tab.active{background:#d9f36b17;color:var(--lime)}
+.drawer-backdrop{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;visibility:hidden;transition:.2s}.drawer-backdrop.open{opacity:1;visibility:visible}.drawer{position:absolute;left:0;top:0;bottom:0;width:min(84vw,340px);background:#14231e;border-right:1px solid var(--line);padding:22px 18px calc(25px + env(safe-area-inset-bottom));transform:translateX(-102%);transition:transform .25s;box-shadow:var(--shadow)}.drawer-backdrop.open .drawer{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.drawer h2{font-size:1.25rem;letter-spacing:-.04em;margin:0}.drawer p{color:var(--muted);font-size:.78rem;margin:5px 0 18px}.drawer-link{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 12px;border:1px solid transparent;border-radius:13px;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.drawer-link:hover,.drawer-link:focus{background:var(--surface2);border-color:var(--line)}.drawer-link span{width:25px;text-align:center}.drawer-foot{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:18px;right:18px;color:var(--muted);font-size:.7rem;border-top:1px solid var(--line);padding-top:13px}
+@media(min-width:700px){.app{padding-left:24px;padding-right:24px}.topbar{margin:0 -24px;padding:0 24px}.hero{padding:40px}.stop{padding:19px}.home-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:370px){.metrics{gap:6px}.metric{padding:10px 8px}.metric span{font-size:.62rem}.hero{padding:24px 18px}.stop{gap:9px;padding:13px 11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brandmark">A</div><div>ALBORACHE<small>GUÍA DE EXPLORACIÓN by Rubén Sbarsky</small></div></div>
+  <div class="top-actions">
+    <button class="iconbtn" id="menuOpen" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <button class="iconbtn" id="homeTop" aria-label="Volver al inicio" title="Volver al inicio">⌂</button>
+  </div>
+</header>
+
+<section class="panel active" id="panel-home" aria-labelledby="home-title">
+  <header class="hero">
+    <div class="eyebrow">Recorrido oficial · casco urbano</div>
+    <h1 id="home-title">Conoce <span>Alborache</span> siguiendo la ruta urbana</h1>
+    <p>Una guía de paseo para descubrir el pueblo desde dentro. Recorre las paradas en orden, consulta cada punto y abre Google Maps cuando necesites orientarte.</p>
+    <div class="signature">by Rubén Sbarsky</div>
+    <div class="hero-cta"><button class="btn primary" data-go="route">Comenzar el paseo <span>→</span></button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Plaza+del+Maestro+Salvador+Martinez+Alborache">⌖ Ir al punto de inicio</a></div>
+  </header>
+  <div class="metrics">
+    <div class="metric"><b>9 puntos</b><span>numerados oficialmente</span></div>
+    <div class="metric"><b>1 h 30 min</b><span>duración aproximada</span></div>
+    <div class="metric"><b>Circular</b><span>inicio y final en la misma plaza</span></div>
+  </div>
+  <div class="section-head"><div class="kicker">Tu guía, a tu ritmo</div><h2>¿Qué quieres hacer?</h2><p>Acceso directo a las funciones principales.</p></div>
+  <div class="home-grid">
+    <button class="feature" data-go="route"><div class="glyph">🥾</div><b>Recorrer la ruta</b><span>Las paradas, en el orden oficial.</span></button>
+    <button class="feature" data-go="help"><div class="glyph">🧭</div><b>Orientarme</b><span>GPS, navegación y archivos.</span></button>
+    <button class="feature" data-go="about"><div class="glyph">ℹ️</div><b>Sobre la guía</b><span>Fuente, alcance y créditos.</span></button>
+    <button class="feature" data-go="route"><div class="glyph">✓</div><b>Mi progreso</b><span>Marca los lugares que ya visitaste.</span></button>
+  </div>
+  <div class="about-card"><h3>Un paseo para conocer el pueblo</h3><p>La ruta es circular y está señalizada con flechas en las calles. En el casco antiguo hay cuestas, desniveles y tramos con escalones. Usa esta guía como apoyo y sigue siempre la señalización física municipal.</p></div>
+</section>
+
+<section class="panel" id="panel-route">
+  <div class="section-head"><div class="kicker">Paso a paso</div><h2>El recorrido completo</h2><p>Orden y numeración respetados según la descripción del Ayuntamiento.</p></div>
+  <div class="progress"><div class="progline"><span>Tu avance</span><b id="count">0 de 10 paradas</b></div><div class="track"><div class="bar" id="bar"></div></div></div>
+  <div id="stops">
+<article class="stop"><div class="n">01</div><div><div class="type">Inicio · Plaza de los Zorros</div><h3>Plaza del Maestro Salvador Martínez y Fuente de los Zorros</h3><p>El Ayuntamiento sitúa aquí el comienzo de la ruta. La fuente alude al sobrenombre de los habitantes de Alborache: «zorros». Tómala como referencia para orientarte: al terminar el paseo volverás a esta plaza.</p><div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Plaza+del+Maestro+Salvador+Martinez+Alborache">📍 Plaza en Maps</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fuente+de+los+Zorros+Alborache">⛲ Fuente en Maps</a></div><label class="check"><input type="checkbox"> Punto visitado</label></div></article>
+<article class="stop"><div class="n">02</div><div><div class="type">Avenida de la Música · antes de la iglesia</div><h3>Ayuntamiento y casa natalicia del Niño del Milagro</h3><p>Baja por la Avenida de la Música. Pasarás ante el Ayuntamiento y la casa natalicia del Niño del Milagro. En la fachada de esta última hay un panel de azulejos que recuerda el acontecimiento. Son dos paradas intermedias importantes aunque no tengan número propio en el listado oficial.</p><div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Ayuntamiento+de+Alborache">🏛️ Ayuntamiento</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Casa+natalicia+Nino+del+Milagro+Alborache">📍 Casa natalicia</a></div><label class="check"><input type="checkbox"> Lugares visitados</label></div></article>
+<article class="stop"><div class="n">03</div><div><div class="type">Punto oficial 2 · patrimonio religioso</div><h3>Iglesia de Santiago Apóstol</h3><p>Construida entre finales del siglo XVIII y principios del XIX, es de estilo neoclásico y ha sido restaurada. Después continúa por la Calle Abadía, que se ensancha en la pequeña plaza conocida como Portal de Nelo.</p><div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Iglesia+Santiago+Ap%C3%B3stol+Alborache">⛪ Iglesia</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Portal+de+Nelo+Alborache">📍 Portal de Nelo</a></div><label class="check"><input type="checkbox"> Punto y entorno visitados</label></div></article>
+<article class="stop"><div class="n">04</div><div><div class="type">Punto oficial 3 · agua y agricultura</div><h3>Fuente y Abrevadero de la Agricultura</h3><p>La avenida te conduce hasta esta fuente y abrevadero. El sistema contaba antiguamente con una balsa de riego y un lavadero público, que completaban el aprovechamiento tradicional del agua.</p><div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fuente+y+Abrevadero+de+la+Agricultura+Alborache">⛲ Fuente y abrevadero</a></div><label class="check"><input type="checkbox"> Punto visitado</label></div></article>
+<article class="stop"><div class="n">05</div><div><div class="type">Punto oficial 4 · paseo verde</div><h3>Paseo y Parque de San Jaime · Fuente de San Jaime</h3><p>Desde la fuente anterior toma el Paseo de San Jaime, antiguo barranco aterrado, rodeado de carrascas y almeces. Desemboca en el Parque de San Jaime, con parque infantil, merendero y la Fuente de San Jaime, fechada en 1879 y decorada con la imagen del santo.</p><div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Paseo+de+San+Jaime+Alborache">🌳 Paseo</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Parque+San+Jaime+Alborache">🌲 Parque</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fuente+San+Jaime+Alborache">⛲ Fuente</a></div><label class="check"><input type="checkbox"> Paseo, parque y fuente visitados</label></div></article>
+<article class="stop"><div class="n">06</div><div><div class="type">Punto oficial 5 · arquitectura y memoria</div><h3>Casa del Maestro y Fuente del Maestro</h3><p>Sal del parque por la Calle Yátova, retoma la Calle de Abajo y gira por la Calle San Jaime. Entre las casas tradicionales encontrarás la Casa del Maestro, frente a la fuente del mismo nombre. El edificio albergó la primera escuela de la población.</p><div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Casa+del+Maestro+Alborache">🏠 Casa del Maestro</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fuente+del+Maestro+Alborache">⛲ Fuente del Maestro</a></div><label class="check"><input type="checkbox"> Casa y fuente visitadas</label></div></article>
+<article class="stop"><div class="n">07</div><div><div class="type">Punto oficial 6 · centro social</div><h3>Plaza de España y Fuente de los Leones</h3><p>En esta plaza se celebra el mercado dominical y los tradicionales festejos taurinos locales. Observa las fachadas de las casas señoriales de finales del siglo XIX y la Fuente de los Leones.</p><div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Plaza+de+Espa%C3%B1a+Alborache">📍 Plaza de España</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fuente+de+los+Leones+Alborache">⛲ Fuente de los Leones</a></div><label class="check"><input type="checkbox"> Punto visitado</label></div></article>
+<article class="stop"><div class="n">08</div><div><div class="type">Punto oficial 7 · calle del Prado</div><h3>Fuente del Prado y Casa de Cultura</h3><p>Por la Calle del Prado retoma la Avenida de la Música. En este tramo pasarás frente a la moderna Casa de Cultura. El Ayuntamiento menciona la Fuente del Prado en la documentación fotográfica del recorrido.</p><div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fuente+del+Prado+Alborache">⛲ Fuente del Prado</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Casa+de+Cultura+Alborache">🏛️ Casa de Cultura</a></div><label class="check"><input type="checkbox"> Lugares visitados</label></div></article>
+<article class="stop"><div class="n">09</div><div><div class="type">Punto oficial 8 · vistas panorámicas</div><h3>Mirador de les Moreretes</h3><p>Detente unos momentos para contemplar la panorámica del valle del río Buñol y las huertas de abajo. Es uno de los momentos destacados del paseo: mira el paisaje y ubica el entorno natural que rodea el pueblo.</p><div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Mirador+de+les+Moreretes+Alborache">🌄 Abrir mirador en Maps</a></div><label class="check"><input type="checkbox"> Mirador visitado</label></div></article>
+<article class="stop"><div class="n">10</div><div><div class="type">Punto oficial 9 · casco antiguo y regreso</div><h3>Calle de San Juan, Calle de las Peñas y Calle del Horno</h3><p>Sube por la Calle de San Juan y entra en el casco antiguo, nacido alrededor de una pequeña alquería islámica. Las calles estrechas, cuestas y escalones siguen el desnivel del terreno. Continúa por la Calle de las Peñas, rodeando la antigua ubicación de la torre islámica, y por la Calle del Horno regresarás a la Plaza del Maestro Salvador Martínez, donde termina el recorrido.</p><div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Calle+San+Juan+Alborache">↗ Calle San Juan</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Calle+de+las+Pe%C3%B1as+Alborache">↗ Calle de las Peñas</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Calle+del+Horno+Alborache">↗ Calle del Horno</a><a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Plaza+del+Maestro+Salvador+Martinez+Alborache&travelmode=walking">🏁 Volver al inicio</a></div><label class="check"><input type="checkbox"> Regreso completado</label></div></article>
+</div>
+  <div class="callout"><strong>Atención a la orientación:</strong> el itinerario oficial es circular, dura aproximadamente 1 hora y 30 minutos y se sigue mediante flechas colocadas en las calles. Google Maps es una ayuda complementaria: puede sugerir accesos distintos. Sigue las señales físicas del Ayuntamiento cuando estén visibles. El casco antiguo tiene cuestas y calles escalonadas.</div>
+  <div class="hero-cta"><button class="btn primary" id="resetProgress">Reiniciar mi progreso</button><button class="btn" data-go="home">⌂ Volver a inicio</button></div>
+</section>
+
+<!-- Sección Nuestras FIESTAS basada en https://www.alborache.es/turismo/nuestras-fiestas -->
+<section class="panel" id="panel-fiestas" aria-labelledby="fiestas-title">
+  <div class="section-head"><div class="kicker">Calendario festivo · Ayuntamiento de Alborache</div><h2 id="fiestas-title">Nuestras FIESTAS</h2><p>Todas las celebraciones tradicionales, patronales, deportivas y culturales de Alborache a lo largo del año.</p></div>
+
+  <article class="stop"><div class="n">01</div><div><div class="type">ENERO · 5 de enero</div><h3>Cabalgata de los Reyes Magos</h3><p>El 5 de enero se organiza una cabalgata en la que los SSMM los Reyes Magos y el Paje Emisario recogen las cartas de los niños y niñas y entregan los regalos.</p></div></article>
+
+  <article class="stop"><div class="n">01</div><div><div class="type">ENERO · 12 de enero</div><h3>Fiesta de San Antón</h3><p>El 12 de enero es San Antón. Con motivo de esta tradicional fiesta se organizan las Fiestas de San Antón, con cenas de sobaquillo, procesión del Santo y bendición de animales.</p></div></article>
+
+  <article class="stop"><div class="n">03</div><div><div class="type">MARZO · Primer fin de semana</div><h3>Semana Fallera</h3><p>El primer fin de semana de marzo se planta una Falla realizada por la Falla de Alborache en la Plaza de España, acompañada de verbenas, chocolatás con churros y buñuelos y una multitudinaria ofrenda de Flores.</p></div></article>
+
+  <article class="stop"><div class="n">04</div><div><div class="type">ABRIL</div><h3>Semana Santa</h3><p>Procesiones y conciertos de música sacra, procesión del Encuentro en el Domingo de Pascua.</p></div></article>
+
+  <article class="stop"><div class="n">07</div><div><div class="type">JULIO · Segunda quincena</div><h3>Fiestas Populares y Patronales</h3><p>Las fiestas patronales y populares de Alborache se celebran la segunda quincena de julio, destacando los actos religiosos en honor a San Jaime, Santa Ana y la Virgen del Rosario.</p><p style="margin-top:8px">Son de especial relevancia la noche de las paellas, el Festival de Bandas de Música, la Cabalgata de Disfraces, los pasacalles, la Ofrenda de Flores, las mascletás, cordás, verbenas y bailes populares, las actividades de juegos infantiles y juveniles y los campeonatos deportivos.</p><p style="margin-top:8px">Destaca, por su atractivo y participación masiva y festiva, la Vuelta Popular a pie.</p></div></article>
+
+  <article class="stop"><div class="n">08</div><div><div class="type">AGOSTO · Primera semana</div><h3>Semana Taurina</h3><p>La primera semana de agosto se realiza toro en cuerda, vaquillas en agua, toros embolados, verbenas y cenas de sobaquillo.</p></div></article>
+
+  <article class="stop"><div class="n">09</div><div><div class="type">SEPTIEMBRE · Segundo domingo</div><h3>Deportivas · Marcha en Mountain-Bike</h3><p>El segundo domingo de septiembre se celebra la Marcha en Mountain-Bike de Alborache. Esta convocatoria está incluida en el Circuito de la Federación Española de Ciclismo sobre un recorrido de 48 kms por los bellos parajes de este término municipal.</p></div></article>
+
+  <article class="stop"><div class="n">10</div><div><div class="type">OCTUBRE · 9 d'octubre</div><h3>Día de la Comunitat Valenciana</h3><p>El 9 d'octubre, Día de la Comunitat Valenciana, una procesión cívica recorre el pueblo.</p></div></article>
+
+  <article class="stop"><div class="n">11</div><div><div class="type">NOVIEMBRE · Fin de semana del 1 de noviembre</div><h3>Día de todos los Santos</h3><p>El fin de semana del 1 de noviembre, Día de todos los Santos, se organiza una cabalgata nocturna con disfraces.</p></div></article>
+
+  <article class="stop"><div class="n">12</div><div><div class="type">DICIEMBRE · Última semana</div><h3>Semana de la Música</h3><p>En la última semana de diciembre tiene lugar la proclamación de la Musa de la Música, y se celebran conciertos, representaciones teatrales y exposiciones, entre otras propuestas.</p></div></article>
+
+  <div class="hero-cta"><a class="btn primary" target="_blank" rel="noopener" href="https://www.alborache.es/turismo/nuestras-fiestas">Fuente oficial · Ayuntamiento ↗</a><button class="btn" data-go="home">⌂ Volver a inicio</button></div>
+</section>
+
+<section class="panel" id="panel-help">
+  <div class="section-head"><div class="kicker">Herramientas de paseo</div><h2>Orientación y recursos</h2><p>Accesos rápidos para usar antes o durante el recorrido.</p></div>
+  <div class="tools"><h3>🧭 Abrir ruta peatonal en Google Maps</h3><p>Inicia la navegación hacia el punto de partida oficial.</p><div class="actions"><a class="btn primary" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Plaza+del+Maestro+Salvador+Martinez%2C+Alborache&travelmode=walking">Ir al inicio a pie ↗</a></div></div>
+<div class="tools"><h3>📡 Mostrar dónde estás</h3><p>Activa el GPS y concede permiso al navegador. Se abrirá Google Maps con tu posición.</p><div class="actions"><button class="btn primary" id="locate">Localizarme ahora</button></div><p id="status" aria-live="polite"></p></div>
+<div class="tools"><h3>📄 Ruta oficial y archivo GPX</h3><p>Consulta la descripción íntegra publicada por el Ayuntamiento. También puedes descargar su track GPX para usarlo en una aplicación compatible.</p><div class="actions"><a class="btn" target="_blank" href="https://www.alborache.es/turismo/ruta-urbana">Ayuntamiento · Ruta urbana ↗</a><a class="btn" href="https://www.alborache.es/sites/www.alborache.es/files/u70/Turismo/GPX/ruta_urbana_track.gpx">Descargar GPX ↗</a></div>
+</section>
+
+<section class="panel" id="panel-about">
+  <div class="section-head"><div class="kicker">Información</div><h2>Sobre esta guía</h2><p>Una experiencia móvil independiente basada en la información municipal.</p></div>
+  <div class="about-card"><h3>Fuente oficial</h3><p>La descripción del itinerario procede de la página de Turismo del Ayuntamiento de Alborache. Se incluyen los nueve puntos numerados y los lugares intermedios que describe el texto municipal.</p><div class="hero-cta"><a class="btn primary" target="_blank" rel="noopener" href="https://www.alborache.es/turismo/ruta-urbana">Consultar la ruta municipal ↗</a></div></div>
+  <div class="about-card"><h3>Cómo utilizarla</h3><p>Abre cada parada en Google Maps si necesitas una referencia cartográfica. Marca cada punto visitado para llevar el control de tu paseo. El progreso se conserva en este dispositivo mientras los datos del navegador no se borren.</p></div>
+  <div class="about-card"><h3>Una precisión importante</h3><p>Google Maps puede proponer accesos o recorridos distintos. La ruta municipal se sigue mediante flechas instaladas en las calles; esas señales físicas tienen prioridad sobre cualquier indicación de navegación.</p></div>
+  <footer class="footer"><strong>CRÉDITOS:</strong> RUBÉN SBARSKY.<br><strong>FECHA 📆 :</strong> 11/12/2026.<br><strong>HORA 🕰:</strong> 09:45:32. VALENCIA<br><br>Guía móvil personal basada en la ruta urbana oficial del Ayuntamiento de Alborache. Se han incluido los nueve puntos numerados y los lugares intermedios que describe el texto municipal.</footer>
+</section>
+</div>
+
+<nav class="bottomnav" aria-label="Navegación principal">
+  <button class="tab active" data-go="home"><span class="ico">⌂</span>Inicio</button>
+  <button class="tab" data-go="route"><span class="ico">◎</span>Recorrido</button>
+  <button class="tab" data-go="fiestas"><span class="ico">🎉</span>Fiestas</button>
+  <button class="tab" data-go="help"><span class="ico">⌖</span>Orientación</button>
+</nav>
+
+<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label="Menú principal">
+    <div class="drawer-head"><h2>Explorar Alborache</h2><button class="iconbtn" id="menuClose" aria-label="Cerrar menú">×</button></div>
+    <p>Accesos directos de la guía</p>
+    <button class="drawer-link" data-go="home"><span>⌂</span>Inicio</button>
+    <button class="drawer-link" data-go="route"><span>🥾</span>Ruta urbana completa</button>
+    <button class="drawer-link" data-go="fiestas"><span>🎉</span>Nuestras FIESTAS</button>
+    <button class="drawer-link" data-go="help"><span>🧭</span>Orientación y recursos</button>
+    <button class="drawer-link" data-go="about"><span>ℹ️</span>Información y créditos</button>
+    <div class="drawer-foot">Conoce Alborache · by Rubén Sbarsky</div>
+  </aside>
+</div>
+
+<script>
+const panels=[...document.querySelectorAll('.panel')],tabs=[...document.querySelectorAll('.tab')];
+function go(name){
+  const valid=['home','route','fiestas','help','about'].includes(name)?name:'home';
+  panels.forEach(p=>p.classList.toggle('active',p.id==='panel-'+valid));
+  tabs.forEach(t=>t.classList.toggle('active',t.dataset.go===valid || (valid==='about'&&false)));
+  closeMenu();
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.title=(valid==='home'?'Conoce Alborache':valid==='route'?'Recorrido urbano':valid==='fiestas'?'Nuestras FIESTAS':valid==='help'?'Orientación':'Sobre esta guía')+' · Alborache';
+}
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.go)));
+document.getElementById('homeTop').addEventListener('click',()=>go('home'));
+const backdrop=document.getElementById('drawerBackdrop'),menuOpen=document.getElementById('menuOpen');
+function openMenu(){backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false');menuOpen.setAttribute('aria-expanded','true');document.getElementById('menuClose').focus();}
+function closeMenu(){backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true');menuOpen.setAttribute('aria-expanded','false');}
+menuOpen.addEventListener('click',openMenu);document.getElementById('menuClose').addEventListener('click',closeMenu);
+backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+
+const checks=[...document.querySelectorAll('.stop input[type="checkbox"]')],bar=document.getElementById('bar'),count=document.getElementById('count');
+const storageKey='alborache-ruta-progreso-v2';
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');checks.forEach((c,i)=>c.checked=!!saved[i]);}catch(e){}
+function update(){const n=checks.filter(c=>c.checked).length;bar.style.width=(n/checks.length*100)+'%';count.textContent=n+' de '+checks.length+' paradas';checks.forEach(c=>c.closest('.stop').classList.toggle('done',c.checked));try{localStorage.setItem(storageKey,JSON.stringify(checks.map(c=>c.checked)));}catch(e){}}
+checks.forEach(c=>c.addEventListener('change',update));update();
+document.getElementById('resetProgress').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);update();});
+const locate=document.getElementById('locate');
+if(locate)locate.addEventListener('click',()=>{const s=document.getElementById('status');if(!navigator.geolocation){s.textContent='La geolocalización no está disponible en este navegador.';return;}s.textContent='Buscando tu posición…';navigator.geolocation.getCurrentPosition(p=>{s.textContent='Posición obtenida. Abriendo Google Maps…';window.open('https://www.google.com/maps/search/?api=1&query='+p.coords.latitude+','+p.coords.longitude,'_blank');},e=>s.textContent=e.code===1?'Permiso de ubicación denegado. Actívalo en los ajustes del navegador.':'No se pudo obtener la posición. Comprueba el GPS e inténtalo de nuevo.',{enableHighAccuracy:true,timeout:15000,maximumAge:10000});});
+</script>
+</body></html>
