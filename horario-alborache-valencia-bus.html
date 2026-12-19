@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060d1f" id="metaThemeColor" />
+  <title>Bus Alborache ⇄ Valencia · Rubén Sbarsky</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEMES (Zero External Dependencies · Premium Agency UI)
+       Optimizado para Samsung Galaxy A02s (360px viewport, 20:9, GPU ligera)
+       ========================================================================== */
+    :root {
+      --bg-app: #060d1f;
+      --bg-surface: #0d1830;
+      --bg-elevated: #132242;
+      --bg-elevated-hover: #192d57;
+      --bg-pill: #0a1326;
+      --border-subtle: rgba(148, 197, 255, 0.14);
+      --border-strong: rgba(0, 229, 255, 0.42);
+
+      --text-primary: #f1f6ff;
+      --text-secondary: #9fb3d6;
+      --text-muted: #6c82aa;
+
+      --accent-cyan: #00e5ff;
+      --accent-blue: #2563eb;
+      --accent-violet: #8b5cf6;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+
+      --grad-brand: linear-gradient(135deg, #00e5ff 0%, #2563eb 58%, #8b5cf6 100%);
+      --grad-hero: linear-gradient(145deg, #0f2552 0%, #0b1836 55%, #16143d 100%);
+      --shadow-card: 0 8px 22px rgba(2, 6, 18, 0.45);
+      --shadow-glow: 0 6px 20px rgba(0, 229, 255, 0.22);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-full: 999px;
+
+      --nav-height: 68px;
+      --font-sans: system-ui, -apple-system, 'Roboto', 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f2f6fc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fbff;
+      --bg-elevated-hover: #edf4ff;
+      --bg-pill: #e8f0fc;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(37, 99, 235, 0.45);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent-cyan: #0284c7;
+      --accent-blue: #1d4ed8;
+      --accent-violet: #7c3aed;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+
+      --grad-brand: linear-gradient(135deg, #0284c7 0%, #2563eb 60%, #7c3aed 100%);
+      --grad-hero: linear-gradient(145deg, #0f265c 0%, #1d4ed8 65%, #3b2682 100%);
+      --shadow-card: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --shadow-glow: 0 6px 18px rgba(37, 99, 235, 0.24);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* App Shell (Centrado elegante en escritorio, 100% en Samsung A02s) */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 18px);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       TOP HEADER
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-app);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: #081229;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 229, 255, 0.16);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      margin: 1px 0 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .live-clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      display: inline-block;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== */
+    .main-content {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       DIRECTION SWITCHER (Alborache ⇄ Valencia)
+       ========================================================================== */
+    .direction-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dir-btn {
+      min-height: 52px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      background: transparent;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .dir-btn:active {
+      transform: scale(0.97);
+    }
+
+    .dir-btn.active {
+      background: var(--grad-brand);
+      color: #ffffff;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .dir-label-small {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.78;
+    }
+
+    .dir-label-main {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 2px;
+      line-height: 1.15;
+    }
+
+    .swap-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .swap-btn:active {
+      transform: rotate(180deg) scale(0.92);
+    }
+
+    /* ==========================================================================
+       DAY SELECTOR (L-V / Sábados / Domingos)
+       ========================================================================== */
+    .day-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-surface);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .day-btn {
+      min-height: 42px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      position: relative;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .day-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .today-tag {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--accent-emerald);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       HERO NEXT BUS CARD
+       ========================================================================== */
+    .hero-card {
+      background: var(--grad-hero);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(0, 229, 255, 0.16);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      color: #7df3ff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-countdown {
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 800;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.16);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .hero-times {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hero-point {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-point.end {
+      text-align: right;
+    }
+
+    .hero-city {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .hero-clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    .hero-route-line {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hero-duration {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .route-track {
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.25);
+      position: relative;
+      border-radius: 2px;
+    }
+
+    .route-track::before, .route-track::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00e5ff;
+    }
+
+    .route-track::before { left: 0; }
+    .route-track::after { right: 0; background: #a78bfa; }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .hero-action-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       GOOGLE MAPS QUICK STOP BUTTONS
+       ========================================================================== */
+    .maps-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .maps-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .maps-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .maps-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-cyan);
+    }
+
+    .maps-btn-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .map-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 48px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .map-link-btn:active {
+      transform: scale(0.98);
+      border-color: var(--border-strong);
+      background: var(--bg-elevated-hover);
+    }
+
+    .map-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .map-pin-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-pin-icon.station {
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+    }
+
+    .map-pin-icon.drop {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+
+    .map-pin-icon.pickup {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+
+    .map-btn-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .map-btn-title {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .map-btn-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .map-ext-icon {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       FILTERS & TIME SEARCH
+       ========================================================================== */
+    .filter-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filter-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-btn {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .time-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+    }
+
+    .time-search-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .time-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 34px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .clear-time-btn {
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       SCHEDULE LIST & BUS CARDS
+       ========================================================================== */
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+
+    .list-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .list-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .bus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bus-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.16s ease;
+    }
+
+    .bus-card.is-next {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 1px var(--border-strong), var(--shadow-card);
+    }
+
+    .bus-card.is-past {
+      opacity: 0.56;
+    }
+
+    .bus-card-summary {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bus-row-main {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bus-time-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bus-time-col.right {
+      text-align: right;
+    }
+
+    .bus-time-big {
+      font-variant-numeric: tabular-nums;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .bus-stop-mini {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .bus-mid-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .line-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-cyan);
+    }
+
+    .bus-dur-mini {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .chevron-icon {
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .bus-card.expanded .chevron-icon {
+      transform: rotate(180deg);
+      color: var(--accent-cyan);
+    }
+
+    .bus-row-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mini-pill.next {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--accent-emerald);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .mini-pill.univ {
+      background: rgba(139, 92, 246, 0.16);
+      color: #a78bfa;
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+
+    [data-theme="light"] .mini-pill.univ {
+      color: #6d28d9;
+    }
+
+    .mini-pill.olimar {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-amber);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    /* Expandable Timeline Details */
+    .bus-details {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px dashed var(--border-subtle);
+      background: var(--bg-elevated);
+    }
+
+    .bus-card.expanded .bus-details {
+      display: block;
+    }
+
+    .timeline-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 12px 0 8px;
+    }
+
+    .timeline-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      background: var(--bg-surface);
+      border: 1px solid transparent;
+    }
+
+    .timeline-item.highlight {
+      border-color: var(--border-strong);
+      background: rgba(0, 229, 255, 0.08);
+      font-weight: 800;
+    }
+
+    .timeline-stop-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stop-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .timeline-item.highlight .stop-dot {
+      background: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.2);
+    }
+
+    .timeline-time {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .details-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .copy-btn {
+      flex: 1;
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--accent-cyan);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .empty-state p {
+      margin: 6px 0 12px;
+      font-size: 13.5px;
+    }
+
+    .btn-primary-sm {
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--grad-brand);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       TAB 2: FULL TABLE VIEW
+       ========================================================================== */
+    .table-wrapper {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .schedule-table th, .schedule-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .schedule-table th:first-child, .schedule-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--bg-surface);
+      text-align: left;
+      font-weight: 800;
+      border-right: 1px solid var(--border-subtle);
+      min-width: 112px;
+    }
+
+    .schedule-table thead th {
+      background: var(--bg-elevated);
+      color: var(--accent-cyan);
+      font-weight: 800;
+    }
+
+    .schedule-table thead th:first-child {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .schedule-table tr.row-focus td {
+      background: rgba(0, 229, 255, 0.11);
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    .schedule-table tr.row-focus td:first-child {
+      background: var(--bg-elevated);
+      color: var(--accent-cyan);
+    }
+
+    .scroll-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 8px;
+      background: var(--bg-elevated);
+    }
+
+    /* ==========================================================================
+       TAB 3: INFO & CREDITS
+       ========================================================================== */
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .info-card h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+    }
+
+    .info-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-list li {
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding-left: 12px;
+      border-left: 3px solid var(--accent-cyan);
+    }
+
+    .info-list li strong {
+      color: var(--text-primary);
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .credits-banner {
+      background: var(--grad-hero);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .credits-banner-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7df3ff;
+      margin-bottom: 6px;
+    }
+
+    .credits-exact {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+    }
+
+    /* Footer permanente visible en todas las vistas */
+    .app-footer {
+      margin-top: 8px;
+      padding: 12px 14px 4px;
+      text-align: center;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION BAR (Thumb-Friendly Samsung A02s)
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 50;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+
+    .nav-item.active {
+      color: var(--accent-cyan);
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 24%;
+      right: 24%;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--grad-brand);
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION (Sin alert() ni confirm())
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 14px);
+      left: 50%;
+      transform: translate(-50%, 16px);
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid rgba(0, 229, 255, 0.5);
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- CABECERA FIJA -->
+    <header class="app-header">
+      <div class="brand-group">
+        <!-- Emblema SVG inspirado en el logotipo IA Tutoriales -->
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
+            <defs>
+              <linearGradient id="shieldGrad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00e5ff"/>
+                <stop offset="55%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 4L41 11V24C41 34.2 33.7 41.6 24 44.5C14.3 41.6 7 34.2 7 24V11L24 4Z" stroke="url(#shieldGrad)" stroke-width="3" fill="rgba(0,229,255,0.08)"/>
+            <path d="M16 18H32M16 25H32M18 32H30" stroke="#00e5ff" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="19" cy="36" r="2.2" fill="#00e5ff"/>
+            <circle cx="29" cy="36" r="2.2" fill="#8b5cf6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Bus Alborache ⇄ Valencia</h1>
+          <p class="brand-subtitle">App de Rubén Sbarsky · Línea 435</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="live-clock" aria-label="Hora actual">
+          <span class="live-dot"></span>
+          <span id="liveClockText">--:--</span>
+        </div>
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Cambiar modo claro u oscuro" title="Cambiar tema">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+      <!-- ====================================================================
+           PESTAÑA 1: BUSCADOR DE HORARIOS (PRINCIPAL)
+           ==================================================================== -->
+      <section id="tab-horarios" class="tab-panel active" aria-label="Buscador de horarios">
+        <!-- Selector de Sentido -->
+        <div class="direction-card" role="group" aria-label="Elegir sentido del viaje">
+          <button type="button" class="dir-btn active" id="dirAlbVal" data-dir="alb-val">
+            <span class="dir-label-small">Desde Alborache</span>
+            <span class="dir-label-main">Alborache → Valencia</span>
+          </button>
+
+          <button type="button" class="swap-btn" id="swapDirBtn" aria-label="Invertir sentido" title="Invertir sentido">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="dir-btn" id="dirValAlb" data-dir="val-alb">
+            <span class="dir-label-small">Desde Valencia</span>
+            <span class="dir-label-main">Valencia → Alborache</span>
+          </button>
+        </div>
+
+        <!-- Selector de Tipo de Día -->
+        <div class="day-selector" role="group" aria-label="Elegir día de la semana">
+          <button type="button" class="day-btn" data-day="lv" id="dayBtnLv">
+            <span>Lunes a Viernes</span>
+          </button>
+          <button type="button" class="day-btn" data-day="sab" id="dayBtnSab">
+            <span>Sábados</span>
+          </button>
+          <button type="button" class="day-btn" data-day="dom" id="dayBtnDom">
+            <span>Dom / Festivos</span>
+          </button>
+        </div>
+
+        <!-- Tarjeta Hero: Próximo Bus en Tiempo Real -->
+        <div id="heroContainer"></div>
+
+        <!-- Accesos directos a Paradas en Google Maps -->
+        <div class="maps-card" aria-label="Ubicación de paradas en Google Maps">
+          <div class="maps-header">
+            <span class="maps-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Ubicación de Paradas
+            </span>
+            <span class="maps-badge">Google Maps</span>
+          </div>
+
+          <div class="maps-btn-grid">
+            <a href="https://maps.app.goo.gl/d7kk9E9dt2ZrTyfq5" target="_blank" rel="noopener noreferrer" class="map-link-btn">
+              <span class="map-btn-left">
+                <span class="map-pin-icon station" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <span class="map-btn-text">
+                  <span class="map-btn-title">Estación Autobuses Valencia</span>
+                  <span class="map-btn-sub">Andén 18-20 · Abrir ruta en Maps</span>
+                </span>
+              </span>
+              <svg class="map-ext-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+
+            <a href="https://maps.app.goo.gl/LhDD2Y4gFsjDFrmP8" target="_blank" rel="noopener noreferrer" class="map-link-btn">
+              <span class="map-btn-left">
+                <span class="map-pin-icon drop" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="8 12 12 16 16 12"></polyline>
+                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                  </svg>
+                </span>
+                <span class="map-btn-text">
+                  <span class="map-btn-title">Parada (BAJAR) Valencia-Alborache</span>
+                  <span class="map-btn-sub">Llegada a Alborache · Abrir en Maps</span>
+                </span>
+              </span>
+              <svg class="map-ext-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+
+            <a href="https://maps.app.goo.gl/YqmQVjAdXVA1Jv2u8" target="_blank" rel="noopener noreferrer" class="map-link-btn">
+              <span class="map-btn-left">
+                <span class="map-pin-icon pickup" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="16 12 12 8 8 12"></polyline>
+                    <line x1="12" y1="16" x2="12" y2="8"></line>
+                  </svg>
+                </span>
+                <span class="map-btn-text">
+                  <span class="map-btn-title">Parada (SUBIR) Alborache-Consum - Valencia</span>
+                  <span class="map-btn-sub">Salida hacia Valencia · Abrir en Maps</span>
+                </span>
+              </span>
+              <svg class="map-ext-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Filtros rápidos y Búsqueda por hora -->
+        <div class="filter-section">
+          <div class="filter-chips" role="group" aria-label="Filtros rápidos de horario">
+            <button type="button" class="chip-btn active" data-filter="upcoming">Próximos</button>
+            <button type="button" class="chip-btn" data-filter="all">Todos</button>
+            <button type="button" class="chip-btn" data-filter="morning">Mañana</button>
+            <button type="button" class="chip-btn" data-filter="afternoon">Tarde</button>
+            <button type="button" class="chip-btn" data-filter="night">Noche</button>
+          </div>
+
+          <div class="time-search-bar">
+            <span class="time-search-label">Salir desde:</span>
+            <input type="time" id="timeFilterInput" class="time-input" aria-label="Buscar buses a partir de una hora" />
+            <button type="button" id="clearTimeBtn" class="clear-time-btn">Limpiar</button>
+          </div>
+        </div>
+
+        <!-- Listado de Buses -->
+        <div class="list-header">
+          <span class="list-title" id="listHeaderTitle">Salidas disponibles</span>
+          <span class="list-count" id="listHeaderCount">0 buses</span>
+        </div>
+
+        <div id="busListContainer" class="bus-list"></div>
+      </section>
+
+      <!-- ====================================================================
+           PESTAÑA 2: TABLA COMPLETA DE TODAS LAS PARADAS
+           ==================================================================== -->
+      <section id="tab-tabla" class="tab-panel" aria-label="Tabla completa de paradas">
+        <div class="direction-card" role="group" aria-label="Sentido de la tabla">
+          <button type="button" class="dir-btn active" id="tblDirAlbVal" data-dir="alb-val">
+            <span class="dir-label-small">Tabla Completa</span>
+            <span class="dir-label-main">Yátova → Valencia</span>
+          </button>
+          <button type="button" class="swap-btn" id="tblSwapBtn" aria-label="Invertir tabla">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+          </button>
+          <button type="button" class="dir-btn" id="tblDirValAlb" data-dir="val-alb">
+            <span class="dir-label-small">Tabla Completa</span>
+            <span class="dir-label-main">Valencia → Yátova</span>
+          </button>
+        </div>
+
+        <div class="day-selector" role="group" aria-label="Día de la tabla">
+          <button type="button" class="day-btn" data-tblday="lv"><span>Lunes a Viernes</span></button>
+          <button type="button" class="day-btn" data-tblday="sab"><span>Sábados</span></button>
+          <button type="button" class="day-btn" data-tblday="dom"><span>Dom / Festivos</span></button>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-scroll" id="fullTableContainer"></div>
+          <div class="scroll-hint">← Desliza horizontalmente para ver todos los horarios →</div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           PESTAÑA 3: INFORMACIÓN ÚTIL, AVISOS Y CRÉDITOS
+           ==================================================================== -->
+      <section id="tab-info" class="tab-panel" aria-label="Información y avisos">
+        <div class="info-card">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            Avisos Importantes del Servicio
+          </h2>
+          <ul class="info-list">
+            <li><strong>Salida desde Valencia:</strong> Estación de Autobuses de Valencia · <strong>Andén 18-20</strong>.</li>
+            <li><strong>Universidad de Cheste:</strong> Los buses de las <strong>07:30</strong> y <strong>12:30</strong> desde Valencia (de Lunes a Viernes, línea 435-F) tienen parada en la Universidad de Cheste.</li>
+            <li><strong>Vigencia:</strong> Horarios de paso aproximados vigentes a partir del <strong>07-09-2026</strong>.</li>
+            <li><strong>Información oficial:</strong> Consulta avisos o incidencias en <strong>www.metgovalencia.com</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Guía de Sublíneas (435)
+          </h2>
+          <div class="legend-grid">
+            <div class="legend-item">
+              <span class="line-badge">435-A</span>
+              <span>Servicio directo por Chiva (sin entrada a Cheste ni urbanizaciones). Trayecto más rápido.</span>
+            </div>
+            <div class="legend-item">
+              <span class="line-badge">435-B</span>
+              <span>Servicio con parada en Cheste y Urbanización La Carreta.</span>
+            </div>
+            <div class="legend-item">
+              <span class="line-badge">435-C</span>
+              <span>Servicio fines de semana con parada en Cheste, Urb. Olimar y Carambolo.</span>
+            </div>
+            <div class="legend-item">
+              <span class="line-badge">435-E</span>
+              <span>Servicio con parada en Cheste y Solo Urbanización Olimar.</span>
+            </div>
+            <div class="legend-item">
+              <span class="line-badge">435-F</span>
+              <span>Laborables desde Valencia (07:30 y 12:30) con parada en Universidad de Cheste.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="credits-banner">
+          <div class="credits-banner-title">Información de Autoría</div>
+          <p class="credits-exact">CRÉDITOS: RUBÉN SBARSKY.  FECHA 📆 : 10/12/2026. HORA 🕰: 13:15:32. VALENCIA</p>
+        </div>
+      </section>
+
+      <!-- PIE DE PÁGINA PERMANENTE -->
+      <footer class="app-footer">
+        CRÉDITOS: RUBÉN SBARSKY.  FECHA 📆 : 10/12/2026. HORA 🕰: 13:15:32. VALENCIA
+      </footer>
+    </main>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR (Fácil con el pulgar) -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-item active" data-tab="horarios">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>Horarios</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tabla">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="3" y1="9" x2="21" y2="9"></line>
+          <line x1="3" y1="15" x2="21" y2="15"></line>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+        </svg>
+        <span>Tabla</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="info">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>Info</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- TOAST DE CONFIRMACIÓN -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       DATOS VERIFICADOS DE LOS 2 PDFs OFICIALES (Línea 435 · Vigente 07-09-2026)
+       ========================================================================== */
+    const STOPS_ALB_VAL = [
+      { key: 'yatova', label: 'Yátova' },
+      { key: 'macastre', label: 'Macastre' },
+      { key: 'alborache', label: 'Alborache', focus: true },
+      { key: 'bunol', label: 'Buñol' },
+      { key: 'vbunol', label: 'V. Buñol' },
+      { key: 'chiva', label: 'Chiva' },
+      { key: 'cheste', label: 'Cheste' },
+      { key: 'olimar', label: 'Olimar / Carambolo' },
+      { key: 'valencia', label: 'Valencia', focus: true }
+    ];
+
+    const STOPS_VAL_ALB = [
+      { key: 'valencia', label: 'Valencia (Andén 18-20)', focus: true },
+      { key: 'carreta', label: 'L. Carreta / Univ.' },
+      { key: 'olimar', label: 'Solo Olimar' },
+      { key: 'cheste', label: 'Cheste' },
+      { key: 'chiva', label: 'Chiva' },
+      { key: 'vbunol', label: 'V. Buñol' },
+      { key: 'bunol', label: 'Buñol' },
+      { key: 'alborache', label: 'Alborache', focus: true },
+      { key: 'macastre', label: 'Macastre' },
+      { key: 'yatova', label: 'Yátova' }
+    ];
+
+    const SCHEDULES = {
+      // SENTIDO: ALBORACHE -> VALENCIA (desde PDF Yátova - Valencia)
+      'alb-val': {
+        lv: [
+          { line: '435-B', stops: { yatova: '05:35', macastre: '05:40', alborache: '05:45', bunol: '05:55', vbunol: '05:57', chiva: '06:10', cheste: '06:20', valencia: '07:29' }, tags: ['Cheste'] },
+          { line: '435-A', stops: { yatova: '06:45', macastre: '06:50', alborache: '06:55', bunol: '07:05', vbunol: '07:07', chiva: '07:20', valencia: '08:39' }, tags: ['Directo Chiva'] },
+          { line: '435-A', stops: { yatova: '07:50', macastre: '07:55', alborache: '08:00', bunol: '08:10', vbunol: '08:12', chiva: '08:25', valencia: '09:29' }, tags: ['Directo Chiva'] },
+          { line: '435-A', stops: { yatova: '09:50', macastre: '09:55', alborache: '10:00', bunol: '10:10', vbunol: '10:12', chiva: '10:25', valencia: '11:29' }, tags: ['Directo Chiva'] },
+          { line: '435-A', stops: { yatova: '10:55', macastre: '11:00', alborache: '11:05', bunol: '11:15', vbunol: '11:17', chiva: '11:30', valencia: '12:24' }, tags: ['Directo Chiva'] },
+          { line: '435-A', stops: { yatova: '11:50', macastre: '11:55', alborache: '12:00', bunol: '12:10', vbunol: '12:12', chiva: '12:25', valencia: '13:19' }, tags: ['Directo Chiva'] },
+          { line: '435-A', stops: { yatova: '13:10', macastre: '13:15', alborache: '13:20', bunol: '13:30', vbunol: '13:32', chiva: '13:45', valencia: '14:59' }, tags: ['Directo Chiva'] },
+          { line: '435-B', stops: { yatova: '14:15', macastre: '14:20', alborache: '14:25', bunol: '14:35', vbunol: '14:37', chiva: '14:50', cheste: '15:00', valencia: '15:59' }, tags: ['Cheste'] },
+          { line: '435-A', stops: { yatova: '15:30', macastre: '15:35', alborache: '15:40', bunol: '15:50', vbunol: '15:52', chiva: '16:05', valencia: '16:59' }, tags: ['Directo Chiva'] },
+          { line: '435-A', stops: { yatova: '17:20', macastre: '17:25', alborache: '17:30', bunol: '17:40', vbunol: '17:42', chiva: '17:55', valencia: '18:55' }, tags: ['Directo Chiva'] },
+          { line: '435-B', stops: { yatova: '18:15', macastre: '18:20', alborache: '18:25', bunol: '18:35', vbunol: '18:37', chiva: '18:50', cheste: '19:00', valencia: '19:59' }, tags: ['Cheste'] },
+          { line: '435-A', stops: { yatova: '19:10', macastre: '19:15', alborache: '19:20', bunol: '19:30', vbunol: '19:32', chiva: '19:45', valencia: '20:39' }, tags: ['Directo Chiva'] },
+          { line: '435-E', stops: { yatova: '20:10', macastre: '20:15', alborache: '20:20', bunol: '20:30', vbunol: '20:32', chiva: '20:45', cheste: '20:55', olimar: '21:10', valencia: '22:00' }, tags: ['Cheste', 'Solo Olimar'] }
+        ],
+        sab: [
+          { line: '435-B', stops: { yatova: '08:00', macastre: '08:05', alborache: '08:10', bunol: '08:20', vbunol: '08:22', chiva: '08:35', cheste: '08:45', valencia: '09:27' }, tags: ['Cheste'] },
+          { line: '435-C', stops: { yatova: '10:00', macastre: '10:05', alborache: '10:10', bunol: '10:20', vbunol: '10:22', chiva: '10:35', cheste: '10:45', olimar: '11:00', valencia: '11:46' }, tags: ['Cheste', 'Olimar y Carambolo'] },
+          { line: '435-B', stops: { yatova: '13:00', macastre: '13:05', alborache: '13:10', bunol: '13:20', vbunol: '13:22', chiva: '13:35', cheste: '13:45', valencia: '14:27' }, tags: ['Cheste'] },
+          { line: '435-B', stops: { yatova: '14:30', macastre: '14:35', alborache: '14:40', bunol: '14:50', vbunol: '14:52', chiva: '15:05', cheste: '15:15', valencia: '15:57' }, tags: ['Cheste'] },
+          { line: '435-E', stops: { yatova: '18:00', macastre: '18:05', alborache: '18:10', bunol: '18:20', vbunol: '18:22', chiva: '18:35', cheste: '18:45', olimar: '19:00', valencia: '19:45' }, tags: ['Cheste', 'Solo Olimar'] },
+          { line: '435-B', stops: { yatova: '19:30', macastre: '19:35', alborache: '19:40', bunol: '19:50', vbunol: '19:52', chiva: '20:05', cheste: '20:10', valencia: '20:57' }, tags: ['Cheste'] }
+        ],
+        dom: [
+          { line: '435-C', stops: { yatova: '09:00', macastre: '09:05', alborache: '09:10', bunol: '09:20', vbunol: '09:22', chiva: '09:35', cheste: '09:45', olimar: '10:00', valencia: '10:45' }, tags: ['Cheste', 'Olimar'] },
+          { line: '435-B', stops: { yatova: '13:00', macastre: '13:05', alborache: '13:10', bunol: '13:20', vbunol: '13:22', chiva: '13:35', cheste: '13:45', valencia: '14:27' }, tags: ['Cheste'] },
+          { line: '435-B', stops: { yatova: '16:30', macastre: '16:35', alborache: '16:40', bunol: '16:50', vbunol: '16:52', chiva: '17:05', cheste: '17:15', valencia: '17:57' }, tags: ['Cheste'] },
+          { line: '435-B', stops: { yatova: '19:30', macastre: '19:35', alborache: '19:40', bunol: '19:50', vbunol: '19:52', chiva: '20:05', cheste: '20:15', valencia: '20:57' }, tags: ['Cheste'] }
+        ]
+      },
+
+      // SENTIDO: VALENCIA -> ALBORACHE (desde PDF Valencia - Yátova · Andén 18-20)
+      'val-alb': {
+        lv: [
+          { line: '435-B', stops: { valencia: '06:00', carreta: '06:35', cheste: '06:45', chiva: '07:05', vbunol: '07:15', bunol: '07:18', alborache: '07:20', macastre: '07:23', yatova: '07:30' }, tags: ['Andén 18-20', 'Cheste'] },
+          { line: '435-F', stops: { valencia: '07:30', carreta: '08:00', chiva: '08:10', vbunol: '08:20', bunol: '08:23', alborache: '08:33', macastre: '08:38', yatova: '08:45' }, tags: ['Andén 18-20', 'Univ. Cheste'] },
+          { line: '435-A', stops: { valencia: '08:40', chiva: '09:20', vbunol: '09:30', bunol: '09:33', alborache: '09:43', macastre: '09:48', yatova: '09:55' }, tags: ['Andén 18-20', 'Directo Chiva'] },
+          { line: '435-A', stops: { valencia: '10:15', chiva: '10:55', vbunol: '11:05', bunol: '11:08', alborache: '11:18', macastre: '11:23', yatova: '11:30' }, tags: ['Andén 18-20', 'Directo Chiva'] },
+          { line: '435-A', stops: { valencia: '11:35', chiva: '12:15', vbunol: '12:25', bunol: '12:28', alborache: '12:38', macastre: '12:43', yatova: '12:50' }, tags: ['Andén 18-20', 'Directo Chiva'] },
+          { line: '435-F', stops: { valencia: '12:30', carreta: '13:00', chiva: '13:10', vbunol: '13:20', bunol: '13:23', alborache: '13:33', macastre: '13:38', yatova: '13:45' }, tags: ['Andén 18-20', 'Univ. Cheste'] },
+          { line: '435-A', stops: { valencia: '13:30', chiva: '14:10', vbunol: '14:20', bunol: '14:23', alborache: '14:33', macastre: '14:38', yatova: '14:45' }, tags: ['Andén 18-20', 'Directo Chiva'] },
+          { line: '435-A', stops: { valencia: '15:00', chiva: '15:40', vbunol: '15:50', bunol: '15:53', alborache: '16:03', macastre: '16:08', yatova: '16:15' }, tags: ['Andén 18-20', 'Directo Chiva'] },
+          { line: '435-A', stops: { valencia: '16:00', chiva: '16:40', vbunol: '16:50', bunol: '16:53', alborache: '17:03', macastre: '17:08', yatova: '17:15' }, tags: ['Andén 18-20', 'Directo Chiva'] },
+          { line: '435-B', stops: { valencia: '17:15', carreta: '17:50', cheste: '18:00', chiva: '18:10', vbunol: '18:20', bunol: '18:23', alborache: '18:33', macastre: '18:38', yatova: '18:45' }, tags: ['Andén 18-20', 'Cheste'] },
+          { line: '435-B', stops: { valencia: '19:00', carreta: '19:35', cheste: '19:45', chiva: '19:55', vbunol: '20:05', bunol: '20:08', alborache: '20:18', macastre: '20:25', yatova: '20:33' }, tags: ['Andén 18-20', 'Cheste'] },
+          { line: '435-A', stops: { valencia: '20:00', chiva: '20:40', vbunol: '20:50', bunol: '20:53', alborache: '21:03', macastre: '21:08', yatova: '21:33' }, tags: ['Andén 18-20', 'Directo Chiva'] },
+          { line: '435-B', stops: { valencia: '21:30', carreta: '22:05', cheste: '22:15', chiva: '22:25', vbunol: '22:35', bunol: '22:38', alborache: '22:48', macastre: '22:53', yatova: '23:00' }, tags: ['Andén 18-20', 'Cheste'] }
+        ],
+        sab: [
+          { line: '435-B', stops: { valencia: '08:00', carreta: '08:35', cheste: '08:45', chiva: '08:55', vbunol: '09:05', bunol: '09:08', alborache: '09:18', macastre: '09:28', yatova: '09:31' }, tags: ['Andén 18-20', 'Cheste'] },
+          { line: '435-C', stops: { valencia: '10:00', carreta: '10:35', olimar: '10:40', cheste: '10:55', chiva: '11:05', vbunol: '11:15', bunol: '11:17', alborache: '11:28', macastre: '11:33', yatova: '11:38' }, tags: ['Andén 18-20', 'Solo Olimar'] },
+          { line: '435-B', stops: { valencia: '12:35', carreta: '13:15', cheste: '13:25', chiva: '13:35', vbunol: '13:45', bunol: '13:48', alborache: '13:53', macastre: '13:58', yatova: '14:06' }, tags: ['Andén 18-20', 'Cheste'] },
+          { line: '435-B', stops: { valencia: '15:00', carreta: '15:35', cheste: '15:45', chiva: '15:55', vbunol: '16:05', bunol: '16:08', alborache: '16:18', macastre: '16:23', yatova: '16:31' }, tags: ['Andén 18-20', 'Cheste'] },
+          { line: '435-C', stops: { valencia: '17:25', carreta: '18:05', olimar: '18:10', cheste: '18:20', chiva: '18:30', vbunol: '18:40', bunol: '18:43', alborache: '18:53', macastre: '18:58', yatova: '19:05' }, tags: ['Andén 18-20', 'Solo Olimar'] },
+          { line: '435-B', stops: { valencia: '20:30', carreta: '21:05', cheste: '21:15', chiva: '21:25', vbunol: '21:35', bunol: '21:38', alborache: '21:48', macastre: '21:53', yatova: '22:01' }, tags: ['Andén 18-20', 'Cheste'] }
+        ],
+        dom: [
+          { line: '435-B', stops: { valencia: '10:30', carreta: '11:05', cheste: '11:15', chiva: '11:25', vbunol: '11:35', bunol: '11:38', alborache: '11:48', macastre: '11:53', yatova: '12:01' }, tags: ['Andén 18-20', 'Cheste'] },
+          { line: '435-B', stops: { valencia: '14:30', carreta: '15:05', cheste: '15:15', chiva: '15:25', vbunol: '15:35', bunol: '15:38', alborache: '15:48', macastre: '15:53', yatova: '16:01' }, tags: ['Andén 18-20', 'Cheste'] },
+          { line: '435-B', stops: { valencia: '17:00', carreta: '17:45', olimar: '17:50', cheste: '18:00', chiva: '18:10', vbunol: '18:20', bunol: '18:23', alborache: '18:33', macastre: '18:38', yatova: '18:43' }, tags: ['Andén 18-20', 'Solo Olimar'] },
+          { line: '435-B', stops: { valencia: '21:00', carreta: '21:45', cheste: '21:55', chiva: '22:05', vbunol: '22:15', bunol: '22:18', alborache: '22:23', macastre: '22:28', yatova: '22:31' }, tags: ['Andén 18-20', 'Cheste'] }
+        ]
+      }
+    };
+
+    /* ==========================================================================
+       UTILIDADES DE TIEMPO Y ESTADO DE LA APP
+       ========================================================================== */
+    function detectTodayType() {
+      const d = new Date().getDay();
+      if (d === 6) return 'sab';
+      if (d === 0) return 'dom';
+      return 'lv';
+    }
+
+    function timeToMinutes(hhmm) {
+      if (!hhmm) return -1;
+      const parts = hhmm.split(':');
+      return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+    }
+
+    function getCurrentMinutes() {
+      const now = new Date();
+      return now.getHours() * 60 + now.getMinutes();
+    }
+
+    function formatDuration(startHHMM, endHHMM) {
+      const diff = timeToMinutes(endHHMM) - timeToMinutes(startHHMM);
+      if (diff <= 0) return '';
+      const h = Math.floor(diff / 60);
+      const m = diff % 60;
+      return h > 0 ? `${h}h ${String(m).padStart(2, '0')}m` : `${m} min`;
+    }
+
+    function formatCountdown(minsDiff) {
+      if (minsDiff <= 0) return 'Saliendo ahora';
+      if (minsDiff < 60) return `En ${minsDiff} min`;
+      const h = Math.floor(minsDiff / 60);
+      const m = minsDiff % 60;
+      return m === 0 ? `En ${h} h` : `En ${h}h ${m}m`;
+    }
+
+    const DAY_LABELS = {
+      lv: 'Lunes a Viernes',
+      sab: 'Sábados',
+      dom: 'Domingos y Festivos'
+    };
+
+    // Estado centralizado
+    const state = {
+      activeTab: 'horarios',
+      direction: 'alb-val', // 'alb-val' | 'val-alb'
+      dayType: detectTodayType(),
+      todayType: detectTodayType(),
+      filter: 'upcoming', // 'upcoming' | 'all' | 'morning' | 'afternoon' | 'night'
+      customTime: '',
+      expandedId: null,
+      theme: 'dark'
+    };
+
+    // Cargar preferencias guardadas de forma segura
+    try {
+      const savedTheme = localStorage.getItem('alborache_bus_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') state.theme = savedTheme;
+      const savedDir = localStorage.getItem('alborache_bus_dir');
+      if (savedDir === 'alb-val' || savedDir === 'val-alb') state.direction = savedDir;
+    } catch (e) {
+      // Ignorar si localStorage no está disponible
+    }
+
+    /* ==========================================================================
+       REFERENCIAS DOM Y TOAST
+       ========================================================================== */
+    const liveClockText = document.getElementById('liveClockText');
+    const heroContainer = document.getElementById('heroContainer');
+    const busListContainer = document.getElementById('busListContainer');
+    const listHeaderTitle = document.getElementById('listHeaderTitle');
+    const listHeaderCount = document.getElementById('listHeaderCount');
+    const timeFilterInput = document.getElementById('timeFilterInput');
+    const fullTableContainer = document.getElementById('fullTableContainer');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    // Copiar texto al portapapeles de forma compatible con iframes y móviles
+    function copyTextToClipboard(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(ok ? 'Horario copiado al portapapeles' : 'No se pudo copiar');
+      } catch (e) {
+        showToast('No se pudo copiar el horario');
+      }
+    }
+
+    /* ==========================================================================
+       TEMA CLARO / OSCURO
+       ========================================================================== */
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#060d1f' : '#f2f6fc');
+
+      const icon = document.getElementById('themeIcon');
+      if (theme === 'dark') {
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      } else {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      }
+
+      try {
+        localStorage.setItem('alborache_bus_theme', theme);
+      } catch (e) {}
+    }
+
+    /* ==========================================================================
+       RELOJ EN VIVO
+       ========================================================================== */
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      liveClockText.textContent = `${hh}:${mm}`;
+    }
+
+    /* ==========================================================================
+       RENDERIZADO DE LA INTERFAZ
+       ========================================================================== */
+    function syncSelectorsUI() {
+      // Sentido en pestaña Horarios y Tabla
+      const isAlbVal = state.direction === 'alb-val';
+      document.getElementById('dirAlbVal').classList.toggle('active', isAlbVal);
+      document.getElementById('dirValAlb').classList.toggle('active', !isAlbVal);
+      document.getElementById('tblDirAlbVal').classList.toggle('active', isAlbVal);
+      document.getElementById('tblDirValAlb').classList.toggle('active', !isAlbVal);
+
+      // Días en Horarios
+      document.querySelectorAll('.day-btn[data-day]').forEach(btn => {
+        const d = btn.dataset.day;
+        btn.classList.toggle('active', d === state.dayType);
+        const label = d === 'lv' ? 'Lunes a Viernes' : (d === 'sab' ? 'Sábados' : 'Dom / Festivos');
+        const todayHtml = d === state.todayType ? '<span class="today-tag">● Hoy</span>' : '';
+        btn.innerHTML = `<span>${label}</span>${todayHtml}`;
+      });
+
+      // Días en Tabla
+      document.querySelectorAll('.day-btn[data-tblday]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tblday === state.dayType);
+      });
+
+      // Chips de filtro
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === state.filter);
+      });
+    }
+
+    function getOriginDestKeys() {
+      return state.direction === 'alb-val'
+        ? { origKey: 'alborache', destKey: 'valencia', origName: 'Alborache', destName: 'Valencia' }
+        : { origKey: 'valencia', destKey: 'alborache', origName: 'Valencia', destName: 'Alborache' };
+    }
+
+    function renderHero(buses, nowMins, isToday) {
+      const { origKey, destKey, origName, destName } = getOriginDestKeys();
+
+      let nextBus = null;
+      let nextIdx = -1;
+
+      if (isToday) {
+        for (let i = 0; i < buses.length; i++) {
+          if (timeToMinutes(buses[i].stops[origKey]) >= nowMins) {
+            nextBus = buses[i];
+            nextIdx = i;
+            break;
+          }
+        }
+      } else {
+        nextBus = buses[0];
+        nextIdx = 0;
+      }
+
+      if (!nextBus) {
+        // Todos los buses de hoy ya pasaron -> mostrar primer bus de mañana
+        const tomorrowDay = (new Date().getDay() + 1) % 7;
+        const tomorrowType = tomorrowDay === 6 ? 'sab' : (tomorrowDay === 0 ? 'dom' : 'lv');
+        const firstTomorrow = SCHEDULES[state.direction][tomorrowType][0];
+        const dep = firstTomorrow.stops[origKey];
+        const arr = firstTomorrow.stops[destKey];
+
+        heroContainer.innerHTML = `
+          <div class="hero-card">
+            <div class="hero-top">
+              <span class="hero-badge">Sin más buses hoy</span>
+              <span class="hero-countdown" style="color:#fbbf24;background:rgba(245,158,11,0.18);">Mañana (${DAY_LABELS[tomorrowType]})</span>
+            </div>
+            <div class="hero-times">
+              <div class="hero-point">
+                <span class="hero-city">${origName}</span>
+                <span class="hero-clock">${dep}</span>
+              </div>
+              <div class="hero-route-line">
+                <span class="hero-duration">${formatDuration(dep, arr)}</span>
+                <div class="route-track"></div>
+                <span class="hero-duration">Línea ${firstTomorrow.line}</span>
+              </div>
+              <div class="hero-point end">
+                <span class="hero-city">${destName}</span>
+                <span class="hero-clock">${arr}</span>
+              </div>
+            </div>
+            <div class="hero-meta">
+              <span>Primer servicio disponible mañana</span>
+              <button type="button" class="hero-action-btn" id="showAllTodayBtn">Ver todos hoy</button>
+            </div>
+          </div>
+        `;
+
+        const showAllBtn = document.getElementById('showAllTodayBtn');
+        if (showAllBtn) {
+          showAllBtn.addEventListener('click', () => {
+            state.filter = 'all';
+            renderAll();
+          });
+        }
+        return -1;
+      }
+
+      const dep = nextBus.stops[origKey];
+      const arr = nextBus.stops[destKey];
+      const diffMins = timeToMinutes(dep) - nowMins;
+      const badgeLabel = isToday ? 'Próximo Bus' : `Primer Bus · ${DAY_LABELS[state.dayType]}`;
+      const rightPill = isToday ? formatCountdown(diffMins) : `Línea ${nextBus.line}`;
+
+      const tagsHtml = nextBus.tags.map(t => `<span class="tag-pill">${t}</span>`).join('');
+
+      heroContainer.innerHTML = `
+        <div class="hero-card">
+          <div class="hero-top">
+            <span class="hero-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>
+              ${badgeLabel}
+            </span>
+            <span class="hero-countdown">${rightPill}</span>
+          </div>
+          <div class="hero-times">
+            <div class="hero-point">
+              <span class="hero-city">${origName}</span>
+              <span class="hero-clock">${dep}</span>
+            </div>
+            <div class="hero-route-line">
+              <span class="hero-duration">${formatDuration(dep, arr)}</span>
+              <div class="route-track"></div>
+              <span class="hero-duration">Línea ${nextBus.line}</span>
+            </div>
+            <div class="hero-point end">
+              <span class="hero-city">${destName}</span>
+              <span class="hero-clock">${arr}</span>
+            </div>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-tags">${tagsHtml}</div>
+            <button type="button" class="hero-action-btn" data-expand-hero="${nextIdx}">Ver paradas</button>
+          </div>
+        </div>
+      `;
+
+      const heroExpandBtn = heroContainer.querySelector('[data-expand-hero]');
+      if (heroExpandBtn) {
+        heroExpandBtn.addEventListener('click', () => {
+          const cardId = `${state.direction}-${state.dayType}-${nextIdx}`;
+          state.expandedId = cardId;
+          if (state.filter !== 'all' && state.filter !== 'upcoming') {
+            state.filter = 'all';
+          }
+          renderAll();
+          const target = document.querySelector(`[data-card-id="${cardId}"]`);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
+      return nextIdx;
+    }
+
+    function renderBusList() {
+      const buses = SCHEDULES[state.direction][state.dayType];
+      const { origKey, destKey, origName, destName } = getOriginDestKeys();
+      const nowMins = getCurrentMinutes();
+      const isToday = state.dayType === state.todayType;
+
+      const nextIdx = renderHero(buses, nowMins, isToday);
+
+      // Filtrado
+      const customMins = state.customTime ? timeToMinutes(state.customTime) : -1;
+      const filtered = buses
+        .map((bus, index) => ({ bus, index, depMins: timeToMinutes(bus.stops[origKey]) }))
+        .filter(item => {
+          if (customMins >= 0 && item.depMins < customMins) return false;
+          if (state.filter === 'upcoming' && isToday) return item.depMins >= nowMins;
+          if (state.filter === 'morning') return item.depMins < 14 * 60;
+          if (state.filter === 'afternoon') return item.depMins >= 14 * 60 && item.depMins < 20 * 60;
+          if (state.filter === 'night') return item.depMins >= 20 * 60;
+          return true;
+        });
+
+      listHeaderTitle.textContent = `${origName} → ${destName} (${DAY_LABELS[state.dayType]})`;
+      listHeaderCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'bus' : 'buses'}`;
+
+      if (filtered.length === 0) {
+        busListContainer.innerHTML = `
+          <div class="empty-state">
+            <strong>No hay buses con este filtro</strong>
+            <p>Prueba a ver todos los horarios del día o limpiar la hora seleccionada.</p>
+            <button type="button" class="btn-primary-sm" id="resetFiltersBtn">Mostrar todos los buses</button>
+          </div>
+        `;
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+          state.filter = 'all';
+          state.customTime = '';
+          timeFilterInput.value = '';
+          renderAll();
+        });
+        return;
+      }
+
+      const stopsMeta = state.direction === 'alb-val' ? STOPS_ALB_VAL : STOPS_VAL_ALB;
+
+      busListContainer.innerHTML = filtered.map(({ bus, index, depMins }) => {
+        const cardId = `${state.direction}-${state.dayType}-${index}`;
+        const isExpanded = state.expandedId === cardId;
+        const isNext = isToday && index === nextIdx;
+        const isPast = isToday && depMins < nowMins;
+
+        const dep = bus.stops[origKey];
+        const arr = bus.stops[destKey];
+        const dur = formatDuration(dep, arr);
+
+        // Badges informativos
+        const pills = [];
+        if (isNext) pills.push(`<span class="mini-pill next">PRÓXIMO · ${formatCountdown(depMins - nowMins)}</span>`);
+        else if (isPast) pills.push(`<span class="mini-pill">Ya salió</span>`);
+
+        bus.tags.forEach(t => {
+          let cls = 'mini-pill';
+          if (t.includes('Univ')) cls += ' univ';
+          else if (t.includes('Olimar')) cls += ' olimar';
+          pills.push(`<span class="${cls}">${t}</span>`);
+        });
+
+        // Timeline completo de paradas
+        const timelineItems = stopsMeta
+          .filter(s => bus.stops[s.key])
+          .map(s => `
+            <li class="timeline-item ${s.focus ? 'highlight' : ''}">
+              <span class="timeline-stop-left">
+                <span class="stop-dot"></span>
+                <span>${s.label}</span>
+              </span>
+              <span class="timeline-time">${bus.stops[s.key]}</span>
+            </li>
+          `).join('');
+
+        return `
+          <article class="bus-card ${isNext ? 'is-next' : ''} ${isPast ? 'is-past' : ''} ${isExpanded ? 'expanded' : ''}" data-card-id="${cardId}">
+            <button type="button" class="bus-card-summary" data-toggle-card="${cardId}" aria-expanded="${isExpanded}">
+              <div class="bus-row-main">
+                <div class="bus-time-col">
+                  <span class="bus-time-big">${dep}</span>
+                  <span class="bus-stop-mini">${origName}</span>
+                </div>
+
+                <div class="bus-mid-col">
+                  <span class="line-badge">${bus.line}</span>
+                  <span class="bus-dur-mini">${dur}</span>
+                </div>
+
+                <div class="bus-time-col right">
+                  <span class="bus-time-big">${arr}</span>
+                  <span class="bus-stop-mini">${destName}</span>
+                </div>
+
+                <svg class="chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+
+              <div class="bus-row-badges">${pills.join('')}</div>
+            </button>
+
+            <div class="bus-details">
+              <div class="timeline-title">Recorrido completo · Línea ${bus.line}</div>
+              <ul class="timeline-list">${timelineItems}</ul>
+              <div class="details-actions">
+                <button type="button" class="copy-btn" data-copy-idx="${index}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copiar este horario
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Eventos de expandir tarjeta
+      busListContainer.querySelectorAll('[data-toggle-card]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.toggleCard;
+          state.expandedId = state.expandedId === id ? null : id;
+          renderBusList();
+        });
+      });
+
+      // Eventos de copiar horario
+      busListContainer.querySelectorAll('[data-copy-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.copyIdx, 10);
+          const b = buses[idx];
+          const text = `Bus Línea ${b.line} (${DAY_LABELS[state.dayType]}): ${origName} ${b.stops[origKey]} → ${destName} ${b.stops[destKey]} (${formatDuration(b.stops[origKey], b.stops[destKey])})${state.direction === 'val-alb' ? ' · Salida Valencia Andén 18-20' : ''}.`;
+          copyTextToClipboard(text);
+        });
+      });
+    }
+
+    function renderFullTable() {
+      const buses = SCHEDULES[state.direction][state.dayType];
+      const stopsMeta = state.direction === 'alb-val' ? STOPS_ALB_VAL : STOPS_VAL_ALB;
+
+      const headCols = buses.map(b => `<th>${b.line}</th>`).join('');
+      const bodyRows = stopsMeta.map(stop => {
+        const cells = buses.map(b => `<td>${b.stops[stop.key] || '—'}</td>`).join('');
+        return `<tr class="${stop.focus ? 'row-focus' : ''}"><td>${stop.label}</td>${cells}</tr>`;
+      }).join('');
+
+      fullTableContainer.innerHTML = `
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Parada / Línea</th>
+              ${headCols}
+            </tr>
+          </thead>
+          <tbody>
+            ${bodyRows}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderAll() {
+      syncSelectorsUI();
+      renderBusList();
+      renderFullTable();
+    }
+
+    /* ==========================================================================
+       EVENTOS DE NAVEGACIÓN Y CONTROLES
+       ========================================================================== */
+    function setDirection(dir) {
+      if (state.direction === dir) return;
+      state.direction = dir;
+      state.expandedId = null;
+      try { localStorage.setItem('alborache_bus_dir', dir); } catch (e) {}
+      renderAll();
+    }
+
+    function setDayType(day) {
+      state.dayType = day;
+      state.expandedId = null;
+      // Si el usuario cambia a otro día distinto a hoy y estaba en "Próximos", mostrar Todos
+      if (day !== state.todayType && state.filter === 'upcoming') {
+        state.filter = 'all';
+      }
+      renderAll();
+    }
+
+    // Botones de sentido
+    document.getElementById('dirAlbVal').addEventListener('click', () => setDirection('alb-val'));
+    document.getElementById('dirValAlb').addEventListener('click', () => setDirection('val-alb'));
+    document.getElementById('tblDirAlbVal').addEventListener('click', () => setDirection('alb-val'));
+    document.getElementById('tblDirValAlb').addEventListener('click', () => setDirection('val-alb'));
+
+    const handleSwap = () => setDirection(state.direction === 'alb-val' ? 'val-alb' : 'alb-val');
+    document.getElementById('swapDirBtn').addEventListener('click', handleSwap);
+    document.getElementById('tblSwapBtn').addEventListener('click', handleSwap);
+
+    // Botones de día
+    document.querySelectorAll('.day-btn[data-day]').forEach(btn => {
+      btn.addEventListener('click', () => setDayType(btn.dataset.day));
+    });
+    document.querySelectorAll('.day-btn[data-tblday]').forEach(btn => {
+      btn.addEventListener('click', () => setDayType(btn.dataset.tblday));
+    });
+
+    // Filtros rápidos
+    document.querySelectorAll('.chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter;
+        renderAll();
+      });
+    });
+
+    // Filtro por hora específica
+    timeFilterInput.addEventListener('change', () => {
+      state.customTime = timeFilterInput.value;
+      if (state.customTime && state.filter === 'upcoming') {
+        state.filter = 'all';
+      }
+      renderAll();
+    });
+
+    document.getElementById('clearTimeBtn').addEventListener('click', () => {
+      state.customTime = '';
+      timeFilterInput.value = '';
+      renderAll();
+      showToast('Filtro de hora limpiado');
+    });
+
+    // Cambio de tema
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    // Navegación inferior por pestañas
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        state.activeTab = target;
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === target));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${target}`));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    /* ==========================================================================
+       INICIALIZACIÓN
+       ========================================================================== */
+    window.addEventListener('load', () => {
+      applyTheme(state.theme);
+      updateClock();
+      renderAll();
+
+      // Actualización automática cada 30 segundos para mantener el contador "Próximo Bus" exacto
+      setInterval(() => {
+        updateClock();
+        if (state.activeTab === 'horarios') {
+          renderBusList();
+        }
+      }, 30000);
+    });
+  </script>
+</body>
+</html>
